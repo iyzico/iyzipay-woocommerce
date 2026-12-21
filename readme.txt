@@ -87,6 +87,10 @@ Developers can let the plugin register the feed URL automatically by adding `def
   * Security : The old log_files/ folder and the uploads/iyzico-logs-* folder are deleted on update and on uninstall; their content is not copied.
   * Security : Buyer names, e-mail addresses, phone numbers, identity numbers, addresses and IP addresses are masked in every log line, including refund and webhook logs.
   * Privacy : The product feed URL and store URL are no longer sent to an external server. The merchant enters the feed URL in the iyzico merchant panel (it is shown in the settings); automatic registration through the iyzico API is available behind the IYZICO_FEED_AUTO_REGISTER flag, off by default.
+  * Security : An older iyzico payment form's failed or pending result (a late or repeated webhook or callback) can no longer fail, hold or revive an order that was cancelled, switched to another payment method or opened a newer payment form.
+  * Security : Password-protected products are no longer included in the public product feed.
+  * New : "Update webhook URL in iyzico" link in the settings registers the store's webhook URL with iyzico; regenerating the webhook key re-registers it automatically.
+  * Change : iyzipay-php SDK updated to 2.0.64.
   * Change : Tested up to WordPress 7.2.
 
 = 3.6.1 =

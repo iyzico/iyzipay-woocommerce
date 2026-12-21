@@ -270,7 +270,7 @@ class GoogleProductsXml
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
         $ids = $wpdb->get_col($wpdb->prepare(
-            "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND ID > %d ORDER BY ID ASC LIMIT %d",
+            "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND post_password = '' AND ID > %d ORDER BY ID ASC LIMIT %d",
             $afterId,
             self::BATCH_SIZE
         ));
@@ -306,7 +306,8 @@ class GoogleProductsXml
         $imageIds = [];
         foreach ($productIds as $id) {
             $product = wc_get_product($id);
-            if (!$product || !$product->is_visible()) {
+            // The feed is public: password-protected products keep their content behind the password.
+            if (!$product || !$product->is_visible() || (string) $product->get_post_password() !== '') {
                 continue;
             }
 
@@ -763,68 +764,32 @@ class GoogleProductsXml
     private function registerFeedWithIyzico(): void
     {
         $xmlUrl = (string) get_option('iyzico_google_products_xml_url', '');
-        $apiKey = (string) $this->checkoutSettings->findByKey('api_key');
-        $secretKey = (string) $this->checkoutSettings->findByKey('secret_key');
-
-        if ($xmlUrl === '' || $apiKey === '' || $secretKey === '') {
+        if ($xmlUrl === '') {
             return;
         }
 
-        $baseUrl = $this->checkoutSettings->getApiBaseUrl();
-        $fingerprint = md5($baseUrl.'|'.$apiKey.'|'.$xmlUrl.'|'.self::FEED_INTERVAL_MS);
+        $fingerprint = md5(
+            $this->checkoutSettings->getApiBaseUrl().'|'.(string) $this->checkoutSettings->findByKey('api_key')
+            .'|'.$xmlUrl.'|'.self::FEED_INTERVAL_MS
+        );
         if (get_option(self::REGISTERED_OPTION) === $fingerprint) {
             return;
         }
 
-        $body = (string) wp_json_encode([
+        $result = IyzicoApi::post(self::FEED_SETTINGS_PATH, [
             'xmlUrl' => $xmlUrl,
             'timeInterval' => self::FEED_INTERVAL_MS,
-        ], JSON_UNESCAPED_SLASHES);
-
-        $response = wp_remote_post($baseUrl.self::FEED_SETTINGS_PATH, [
-            'timeout' => 20,
-            'headers' => array_merge(
-                ['Accept' => 'application/json', 'Content-Type' => 'application/json'],
-                self::authorizationHeaders(self::FEED_SETTINGS_PATH, $body, $apiKey, $secretKey)
-            ),
-            'body' => $body,
         ]);
 
-        if (is_wp_error($response)) {
-            $this->logger->error('Iyzico Google XML: feed registration failed: '.$response->get_error_message());
-
-            return;
-        }
-
-        $code = (int) wp_remote_retrieve_response_code($response);
-        $result = json_decode((string) wp_remote_retrieve_body($response), true);
-        $status = is_array($result) ? strtolower((string) ($result['status'] ?? '')) : '';
-
-        if ($code >= 200 && $code < 300 && $status !== 'failure') {
+        if ($result['ok']) {
             update_option(self::REGISTERED_OPTION, $fingerprint, false);
 
             return;
         }
 
-        $error = is_array($result) ? (string) ($result['errorMessage'] ?? $result['message'] ?? '') : '';
-        $this->logger->error(sprintf('Iyzico Google XML: feed registration rejected (HTTP %d) %s', $code, $error));
-    }
-
-    /**
-     * IYZWSv2 header, as the iyzipay SDK builds it: HMAC-SHA256 over random key + path + JSON body.
-     *
-     * @return array<string, string>
-     */
-    private static function authorizationHeaders(string $path, string $body, string $apiKey, string $secretKey): array
-    {
-        $randomKey = wp_generate_password(16, false);
-        $signature = bin2hex(hash_hmac('sha256', $randomKey.$path.$body, $secretKey, true));
-
-        return [
-            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- iyzico's auth format
-            'Authorization' => 'IYZWSv2 '.base64_encode('apiKey:'.$apiKey.'&randomKey:'.$randomKey.'&signature:'.$signature),
-            'x-iyzi-rnd' => $randomKey,
-        ];
+        if ($result['error'] !== 'missing_api_keys') {
+            $this->logger->error('Iyzico Google XML: feed registration failed: '.$result['error']);
+        }
     }
 
     /**

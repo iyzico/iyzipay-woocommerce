@@ -20,12 +20,7 @@ class CheckoutSettings extends Config
 
     public function __construct()
     {
-        // rest_url() follows home_url, the REST prefix and the permalink mode (?rest_route= on plain
-        // permalinks). With pretty permalinks it needs $wp_rewrite, which only exists after plugins_loaded.
-        $webhookRoute = 'iyzico/v1/webhook/'.WebhookHelper::getKey();
-        $webhookUrl = isset($GLOBALS['wp_rewrite']) && $GLOBALS['wp_rewrite'] instanceof \WP_Rewrite
-            ? rest_url($webhookRoute)
-            : home_url('/'.rest_get_url_prefix().'/'.$webhookRoute);
+        $webhookUrl = WebhookHelper::url();
         $webhookDescription = esc_html($webhookUrl);
         $isAdministrator = is_admin() && current_user_can('manage_options');
 
@@ -34,9 +29,15 @@ class CheckoutSettings extends Config
                 admin_url('admin-post.php?action=iyzico_regenerate_webhook_key'),
                 'iyzico_regenerate_webhook_key'
             );
-            $webhookDescription .= '<br><a href="'.esc_url($regenerateUrl).'">'
+            $registerUrl = wp_nonce_url(
+                admin_url('admin-post.php?action=iyzico_register_webhook_url'),
+                'iyzico_register_webhook_url'
+            );
+            $webhookDescription .= '<br><a href="'.esc_url($registerUrl).'">'
+                .esc_html__('Update webhook URL in iyzico', 'iyzico-woocommerce').'</a>'
+                .' | <a href="'.esc_url($regenerateUrl).'">'
                 .esc_html__('Regenerate webhook key', 'iyzico-woocommerce').'</a><br>'
-                .esc_html__('Warning: the current webhook URL stops working immediately. Update the webhook URL in your iyzico merchant panel right after regenerating.', 'iyzico-woocommerce');
+                .esc_html__('Regenerating replaces the key and sends the new webhook URL to iyzico. If that fails, update the webhook URL in your iyzico merchant panel yourself, otherwise iyzico notifications will not reach your store.', 'iyzico-woocommerce');
         }
 
         $this->form_fields = [

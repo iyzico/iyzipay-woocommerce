@@ -779,8 +779,12 @@ class PaymentProcessor
             return;
         }
 
+        // Only the order's current iyzico attempt may move it: an older payment form's result
+        // (a second tab, a replayed callback) must not fail, hold or revive the order.
+        $mayDemote = $this->canDemote($order) && $this->isCurrentAttempt($order, $token);
+
         if ($paymentStatus === 'FAILURE') {
-            if ($this->canDemote($order)) {
+            if ($mayDemote) {
                 $failureMessage = $this->getFailureMessage($checkoutFormResult);
                 $paymentId = (string) $checkoutFormResult->getPaymentId();
                 $alreadyNoted = $paymentId !== '' && (string) $order->get_meta(self::FAILED_NOTED_PAYMENT_META) === $paymentId;
@@ -805,13 +809,13 @@ class PaymentProcessor
             return;
         }
 
-        if ($paymentStatus === "INIT_BANK_TRANSFER" && $status === "SUCCESS" && $this->canDemote($order)) {
+        if ($paymentStatus === "INIT_BANK_TRANSFER" && $status === "SUCCESS" && $mayDemote) {
             $order->update_status("on-hold");
             $orderMessage = __('iyzico Bank transfer/EFT payment is pending.', 'iyzico-woocommerce');
             $order->add_order_note($orderMessage, 0, true);
         }
 
-        if ($paymentStatus === "PENDING_CREDIT" && $status === "SUCCESS" && $this->canDemote($order)) {
+        if ($paymentStatus === "PENDING_CREDIT" && $status === "SUCCESS" && $mayDemote) {
             $order->update_status("on-hold");
             $orderMessage = __('The shopping credit transaction has been initiated.', 'iyzico-woocommerce');
             $order->add_order_note($orderMessage, 0, true);
@@ -1997,8 +2001,9 @@ class PaymentProcessor
             }
 
             // Money taken is always recorded above; an order paid, or being paid, by other means since
-            // the callback is not moved by that callback's failure or pending result.
-            $mayDemote = !$isRecheck || $this->isAwaitingToken($order, $token);
+            // (another gateway, a newer iyzico form, a cancellation) is not moved by an older token's
+            // failure or pending result, whether it arrives by webhook or by re-check.
+            $mayDemote = $isRecheck ? $this->isAwaitingToken($order, $token) : $this->isCurrentAttempt($order, $token);
 
             if (isset($pendingNotes[$paymentStatus])) {
                 // Noted once per pending state, although the callback, the webhook and their retries all report it.
@@ -2140,6 +2145,23 @@ class PaymentProcessor
                 $this->logger->error('PaymentProcessor: next re-check of order '.$orderId.' could not be scheduled: '.$scheduleError->getMessage());
             }
         }
+    }
+
+    /**
+     * The token is the order's current iyzico attempt: the order still uses an iyzico payment
+     * method, is still before payment (pending or failed, or on-hold from that attempt's pending
+     * bank transfer or shopping credit) and no later iyzico payment form was opened for it.
+     * Cancelled, refunded and other-gateway orders are never moved by a payment result.
+     */
+    private function isCurrentAttempt(WC_Order $order, string $token): bool
+    {
+        if (!in_array($order->get_payment_method(), self::GATEWAY_IDS, true) || !$order->has_status(['pending', 'failed', 'on-hold'])) {
+            return false;
+        }
+
+        $latestRow = $this->databaseManager->findOrderByOrderId($order->get_id());
+
+        return is_array($latestRow) && hash_equals((string) ($latestRow['token'] ?? ''), $token);
     }
 
     /**

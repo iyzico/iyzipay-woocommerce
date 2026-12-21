@@ -41,6 +41,67 @@ class WebhookHelper
     }
 
     /**
+     * The webhook URL iyzico is to call. rest_url() follows home_url, the REST prefix and the
+     * permalink mode (?rest_route= on plain permalinks); with pretty permalinks it needs $wp_rewrite,
+     * which only exists after plugins_loaded. Filterable for sites reached through a proxy or tunnel.
+     */
+    public static function url(): string
+    {
+        $route = 'iyzico/v1/webhook/'.self::getKey();
+        $url = isset($GLOBALS['wp_rewrite']) && $GLOBALS['wp_rewrite'] instanceof \WP_Rewrite
+            ? rest_url($route)
+            : home_url('/'.rest_get_url_prefix().'/'.$route);
+
+        return (string) apply_filters('iyzico_webhook_url', $url, $route);
+    }
+
+    /**
+     * Registers the webhook URL as the merchant's notification URL at iyzico through the SDK
+     * (Webhook::update, POST /payment/notification/update), with the API keys and environment
+     * from the settings.
+     *
+     * @return array{ok: bool, error: string}
+     */
+    public static function registerWithIyzico(): array
+    {
+        $settings = new CheckoutSettings();
+        $apiKey = (string) $settings->findByKey('api_key');
+        $secretKey = (string) $settings->findByKey('secret_key');
+
+        if ($apiKey === '' || $secretKey === '') {
+            return ['ok' => false, 'error' => 'missing_api_keys'];
+        }
+
+        $options = new \Iyzipay\Options();
+        $options->setApiKey($apiKey);
+        $options->setSecretKey($secretKey);
+        $options->setBaseUrl($settings->getApiBaseUrl());
+
+        $request = new \Iyzipay\Request\UpdateWebhookRequest();
+        $request->setLocale(\Iyzipay\Model\Locale::TR);
+        $request->setConversationId((string) time());
+        $request->setWebhookUrl(self::url());
+
+        try {
+            $response = \Iyzipay\Model\Webhook::update($request, $options);
+            $ok = strtolower((string) $response->getStatus()) === 'success';
+            $error = $ok ? '' : trim((string) $response->getErrorCode().' '.(string) $response->getErrorMessage());
+            if (!$ok && $error === '') {
+                $error = 'no response'.(IyzicoHttpClient::lastError() !== null ? ': '.IyzicoHttpClient::lastError() : '');
+            }
+        } catch (\Throwable $e) {
+            $ok = false;
+            $error = $e->getMessage();
+        }
+
+        (new Logger())->info($ok
+            ? 'Webhook URL registered with iyzico by user #'.get_current_user_id().'.'
+            : 'Webhook URL could not be registered with iyzico: '.$error);
+
+        return ['ok' => $ok, 'error' => $error];
+    }
+
+    /**
      * Returns the stored webhook key, creating it on first use. Autoloaded: it is read on every request.
      */
     public static function getKey(): string

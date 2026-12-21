@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: iyzico WooCommerce 3.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-21T08:04:46+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:22:36+00:00\n"
 "PO-Revision-Date: 2026-10-26 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: English (United States)\n"
@@ -73,94 +73,99 @@ msgstr ""
 msgid "Payment failed."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:38
-#: includes/Common/Hooks/AdminHooks.php:112
-msgid "Regenerate webhook key"
+#: includes/Checkout/CheckoutSettings.php:37
+msgid "Update webhook URL in iyzico"
 msgstr ""
 
 #: includes/Checkout/CheckoutSettings.php:39
-msgid ""
-"Warning: the current webhook URL stops working immediately. Update the "
-"webhook URL in your iyzico merchant panel right after regenerating."
+#: includes/Common/Hooks/AdminHooks.php:180
+msgid "Regenerate webhook key"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:44
+#: includes/Checkout/CheckoutSettings.php:40
+msgid ""
+"Regenerating replaces the key and sends the new webhook URL to iyzico. If "
+"that fails, update the webhook URL in your iyzico merchant panel yourself, "
+"otherwise iyzico notifications will not reach your store."
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:45
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:49
+#: includes/Checkout/CheckoutSettings.php:50
 msgid "Environment"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:54
+#: includes/Checkout/CheckoutSettings.php:55
 msgid "Live"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:55
+#: includes/Checkout/CheckoutSettings.php:56
 msgid "Sandbox / Test"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:59
+#: includes/Checkout/CheckoutSettings.php:60
 msgid "API Key"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:64
+#: includes/Checkout/CheckoutSettings.php:65
 msgid "Secret Key"
 msgstr "Secret Key"
 
-#: includes/Checkout/CheckoutSettings.php:66
+#: includes/Checkout/CheckoutSettings.php:67
 msgid "Leave blank to keep the saved secret key."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:71
+#: includes/Checkout/CheckoutSettings.php:72
 msgid "Payment Value"
 msgstr "Payment Value"
 
-#: includes/Checkout/CheckoutSettings.php:73
+#: includes/Checkout/CheckoutSettings.php:74
 msgid "This message will show to the user during checkout."
 msgstr "This message will show to the user during checkout."
 
-#: includes/Checkout/CheckoutSettings.php:74
+#: includes/Checkout/CheckoutSettings.php:75
 #: includes/Common/Abstracts/Config.php:46
 #: includes/Common/Abstracts/Config.php:47
 msgid "Pay with Bank/Debit Card"
 msgstr "Pay with Bank/Debit Card"
 
-#: includes/Checkout/CheckoutSettings.php:77
+#: includes/Checkout/CheckoutSettings.php:78
 msgid "Payment Form Description Value"
 msgstr "Payment Form Description Value"
 
-#: includes/Checkout/CheckoutSettings.php:79
-#: includes/Checkout/CheckoutSettings.php:96
+#: includes/Checkout/CheckoutSettings.php:80
+#: includes/Checkout/CheckoutSettings.php:97
 msgid "This controls the description which the user sees during checkout."
 msgstr "This controls the description which the user sees during checkout."
 
-#: includes/Checkout/CheckoutSettings.php:81
+#: includes/Checkout/CheckoutSettings.php:82
 #: includes/Common/Abstracts/Config.php:48
 msgid "Pay with your credit card or debit card via iyzico."
 msgstr "Pay with your credit card or debit card via iyzico."
 
-#: includes/Checkout/CheckoutSettings.php:84
+#: includes/Checkout/CheckoutSettings.php:85
 msgid "Payment Form Design"
 msgstr "Payment Form Design"
 
-#: includes/Checkout/CheckoutSettings.php:88
+#: includes/Checkout/CheckoutSettings.php:89
 msgid "Responsive"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:89
+#: includes/Checkout/CheckoutSettings.php:90
 msgid "Popup"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:90
+#: includes/Checkout/CheckoutSettings.php:91
 msgid "Redirect"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:94
+#: includes/Checkout/CheckoutSettings.php:95
 msgid "Payment Checkout Value"
 msgstr "Payment Checkout Message "
 
-#: includes/Checkout/CheckoutSettings.php:98
+#: includes/Checkout/CheckoutSettings.php:99
 #: includes/Common/Abstracts/Config.php:42
 msgid ""
 "Thank you for your order, please enter your card information in the payment "
@@ -169,99 +174,99 @@ msgstr ""
 "Thank you for your order, please enter your card information in the payment "
 "form below to pay with iyzico checkout. "
 
-#: includes/Checkout/CheckoutSettings.php:105
+#: includes/Checkout/CheckoutSettings.php:106
 msgid "Order Status"
 msgstr "Order Status"
 
-#: includes/Checkout/CheckoutSettings.php:107
+#: includes/Checkout/CheckoutSettings.php:108
 msgid "Recommended, Default"
 msgstr "Recommended, Default"
 
-#: includes/Checkout/CheckoutSettings.php:111
+#: includes/Checkout/CheckoutSettings.php:112
 msgid "Default"
 msgstr "Default"
 
-#: includes/Checkout/CheckoutSettings.php:112
+#: includes/Checkout/CheckoutSettings.php:113
 msgid "Processing"
 msgstr "Processing"
 
-#: includes/Checkout/CheckoutSettings.php:113
+#: includes/Checkout/CheckoutSettings.php:114
 msgid "On-Hold"
 msgstr "On-Hold"
 
-#: includes/Checkout/CheckoutSettings.php:114
+#: includes/Checkout/CheckoutSettings.php:115
 msgid "Completed"
 msgstr "Completed"
 
-#: includes/Checkout/CheckoutSettings.php:118
+#: includes/Checkout/CheckoutSettings.php:119
 msgid "Buyer Protection - Logo"
 msgstr "Buyer Protection - Logo"
 
-#: includes/Checkout/CheckoutSettings.php:123
+#: includes/Checkout/CheckoutSettings.php:124
 msgid "Left"
 msgstr "Bottom Left"
 
-#: includes/Checkout/CheckoutSettings.php:124
+#: includes/Checkout/CheckoutSettings.php:125
 msgid "Right"
 msgstr "Bottom Right"
 
-#: includes/Checkout/CheckoutSettings.php:125
+#: includes/Checkout/CheckoutSettings.php:126
 msgid "Hide"
 msgstr "Hide"
 
-#: includes/Checkout/CheckoutSettings.php:129
+#: includes/Checkout/CheckoutSettings.php:130
 msgid "Payment Form Language"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:134
+#: includes/Checkout/CheckoutSettings.php:135
 msgid "Turkish"
 msgstr "Turkish"
 
-#: includes/Checkout/CheckoutSettings.php:135
+#: includes/Checkout/CheckoutSettings.php:136
 msgid "English"
 msgstr "English"
 
-#: includes/Checkout/CheckoutSettings.php:139
+#: includes/Checkout/CheckoutSettings.php:140
 msgid "Affiliate Network"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:142
+#: includes/Checkout/CheckoutSettings.php:143
 msgid "Payment source for agency"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:147 includes/Pwi/PwiSettings.php:18
+#: includes/Checkout/CheckoutSettings.php:148 includes/Pwi/PwiSettings.php:18
 msgid "Enable/Disable"
 msgstr "Enable/Disable"
 
-#: includes/Checkout/CheckoutSettings.php:148
+#: includes/Checkout/CheckoutSettings.php:149
 msgid "Enable iyzico Checkout Form"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:153
+#: includes/Checkout/CheckoutSettings.php:154
 msgid "Request Log"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:154
+#: includes/Checkout/CheckoutSettings.php:155
 msgid "Enable request log"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:155
+#: includes/Checkout/CheckoutSettings.php:156
 msgid "Logs are stored in a protected folder under wp-content/uploads."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:160
+#: includes/Checkout/CheckoutSettings.php:161
 msgid "Product Feed"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:161
+#: includes/Checkout/CheckoutSettings.php:162
 msgid "Share my product feed with iyzico"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:172
+#: includes/Checkout/CheckoutSettings.php:173
 msgid "Only administrators can change this setting."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:206
+#: includes/Checkout/CheckoutSettings.php:207
 msgid ""
 "When enabled, a daily product XML feed (product names, descriptions, prices, "
 "stock and images) is published under wp-content/uploads/iyzico-google-"
@@ -271,7 +276,7 @@ msgid ""
 msgstr ""
 
 #. translators: %s: product feed URL
-#: includes/Checkout/CheckoutSettings.php:214
+#: includes/Checkout/CheckoutSettings.php:215
 msgid "Feed URL: %s"
 msgstr ""
 
@@ -543,18 +548,39 @@ msgid ""
 "Confirm the refund in the iyzico merchant panel before retrying."
 msgstr ""
 
-#: includes/Common/Hooks/AdminHooks.php:54
+#: includes/Common/Hooks/AdminHooks.php:59
 msgid "You do not have permission to regenerate the webhook URL."
 msgstr ""
 
 #: includes/Common/Hooks/AdminHooks.php:82
+msgid "You do not have permission to update the webhook URL."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:120
+msgid "The webhook URL has been saved in your iyzico account."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:131
+msgid ""
+"The webhook URL could not be sent to iyzico because the API key or secret "
+"key is missing. Save your API keys and try again."
+msgstr ""
+
+#. translators: %s: error returned by iyzico
+#: includes/Common/Hooks/AdminHooks.php:134
+msgid ""
+"The webhook URL could not be sent to iyzico (%s). Enter the webhook URL "
+"below in the iyzico merchant panel yourself."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:150
 msgid ""
 "The iyzico webhook URL has been regenerated and the old URL no longer works. "
 "Copy the new webhook URL below and update it in the iyzico merchant panel, "
 "otherwise iyzico notifications will not reach your store."
 msgstr ""
 
-#: includes/Common/Hooks/AdminHooks.php:107
+#: includes/Common/Hooks/AdminHooks.php:175
 msgid ""
 "Your iyzico webhook URL uses a short key from an older plugin version. "
 "Regenerate it in the iyzico settings and enter the new webhook URL in the "

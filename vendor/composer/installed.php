@@ -3,7 +3,7 @@
         'name' => 'iyzico/iyzipay-woocommerce',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '9ec3256d82aea10d69ba10e282cc40ead24de866',
+        'reference' => 'f12883725a94dd9acb21d780dfab9ff739c95cd8',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'iyzico/iyzipay-php' => array(
-            'pretty_version' => 'v2.0.57',
-            'version' => '2.0.57.0',
-            'reference' => 'b20fbd7bef67f133fc113354d8f3a3a73a8ffff5',
+            'pretty_version' => 'v2.0.64',
+            'version' => '2.0.64.0',
+            'reference' => 'ee979169ece11cc8e22a77b0efa8869339e8a210',
             'type' => 'library',
             'install_path' => __DIR__ . '/../iyzico/iyzipay-php',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'iyzico/iyzipay-woocommerce' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '9ec3256d82aea10d69ba10e282cc40ead24de866',
+            'reference' => 'f12883725a94dd9acb21d780dfab9ff739c95cd8',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
