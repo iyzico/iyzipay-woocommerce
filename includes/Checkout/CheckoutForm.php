@@ -228,6 +228,7 @@ class CheckoutForm extends WC_Payment_Gateway
     {
         try {
             $this->order = wc_get_order($order_id);
+            $this->order->add_order_note(__('Order initialized via iyzico Checkout.', 'iyzico-woocommerce'), 0, true);
             $formType = $this->checkoutSettings->findByKey('form_class');
 
             if ($formType === 'redirect') {
@@ -235,6 +236,11 @@ class CheckoutForm extends WC_Payment_Gateway
                     "This order will be processed on the iyzico payment page.",
                     "iyzico-woocommerce"
                 ));
+                $this->order->add_order_note(
+                    __('Customer was redirected to iyzico hosted payment page (redirect flow).', 'iyzico-woocommerce'),
+                    0,
+                    true
+                );
                 $checkoutFormInitialize = $this->create_payment($order_id);
                 if ($checkoutFormInitialize->getStatus() !== 'failure') {
                     // No page URL (unknown result) becomes '' and redirect_to_iyzico() shows a notice.
@@ -400,6 +406,10 @@ class CheckoutForm extends WC_Payment_Gateway
     public function checkout_form($orderId)
     {
         $checkoutFormInitialize = $this->create_payment($orderId);
+        $order = wc_get_order($orderId);
+        if ($order) {
+            $this->checkoutView->setOrder((int) $order->get_id(), (string) $order->get_order_key());
+        }
         $this->checkoutView->renderCheckoutForm($checkoutFormInitialize);
     }
 

@@ -6,6 +6,7 @@ defined('ABSPATH') || exit;
 
 use Iyzico\IyzipayWoocommerce\Checkout\CheckoutForm;
 use Iyzico\IyzipayWoocommerce\Checkout\CheckoutSettings;
+use Iyzico\IyzipayWoocommerce\Checkout\CheckoutView;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\BuyerProtection;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\PaymentProcessor;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\WebhookHelper;
@@ -29,6 +30,10 @@ class PublicHooks
         add_filter('woocommerce_rest_prepare_payment_gateway', [$this, 'hideSecretKeyInRestResponse'], 10, 2);
         add_filter('rest_request_after_callbacks', [$this, 'hideSecretKeyInSettingsResponse'], 10, 3);
         add_filter('pre_update_option_woocommerce_iyzico_settings', [$this, 'protectCredentials'], 10, 2);
+
+        // "Payment form loaded" order note (both logged-in and guest customers).
+        add_action('wp_ajax_'.CheckoutView::IFRAME_LOADED_ACTION, [$this, 'handleIframeLoaded']);
+        add_action('wp_ajax_nopriv_'.CheckoutView::IFRAME_LOADED_ACTION, [$this, 'handleIframeLoaded']);
 
         add_action('woocommerce_receipt_iyzico', function ($orderId) {
             $this->getCheckoutForm()->load_form();
@@ -199,6 +204,40 @@ class PublicHooks
             $this->checkoutForm = new CheckoutForm();
         }
         return $this->checkoutForm;
+    }
+
+    /**
+     * The order-pay page reports that iyzico's form finished loading. A guest's nonce is the same
+     * for every visitor, so the order is bound by its order key: only the customer holding the
+     * order-pay link can add the note, to an unpaid iyzico order, at most once a minute.
+     */
+    public function handleIframeLoaded(): void
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified just below.
+        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        if (!wp_verify_nonce($nonce, CheckoutView::IFRAME_LOADED_ACTION)) {
+            wp_die('', '', ['response' => 403]);
+        }
+
+        $orderId = isset($_POST['order_id']) ? absint(wp_unslash($_POST['order_id'])) : 0;
+        $orderKey = isset($_POST['order_key']) ? sanitize_text_field(wp_unslash($_POST['order_key'])) : '';
+        $order = $orderId > 0 ? wc_get_order($orderId) : false;
+
+        if (!$order instanceof \WC_Order || $orderKey === '' || !hash_equals((string) $order->get_order_key(), $orderKey)) {
+            wp_die('', '', ['response' => 403]);
+        }
+
+        $throttleKey = 'iyzico_iframe_note_'.$order->get_id();
+        if ($order->get_payment_method() === 'iyzico' && $order->has_status(['pending', 'failed']) && !get_transient($throttleKey)) {
+            set_transient($throttleKey, 1, MINUTE_IN_SECONDS);
+            $order->add_order_note(
+                __('iyzico Checkout iframe fully loaded in customer browser (iyziInit detected).', 'iyzico-woocommerce'),
+                0,
+                true
+            );
+        }
+
+        wp_die('', '', ['response' => 200]);
     }
 
     private function getBuyerProtection()

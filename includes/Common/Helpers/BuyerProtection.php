@@ -8,6 +8,15 @@ use Iyzico\IyzipayWoocommerce\Checkout\CheckoutSettings;
 
 class BuyerProtection
 {
+    /** Positions that load the widget script. */
+    private const SCRIPT_POSITIONS = ['bottomLeft', 'bottomRight', 'onlyOverlayScript', 'onlyProductDetailScript'];
+
+    /** Positions that show the page overlay. */
+    private const OVERLAY_POSITIONS = ['bottomLeft', 'bottomRight', 'onlyOverlayScript'];
+
+    /** Positions that show the product detail widget. */
+    private const PRODUCT_DETAIL_POSITIONS = ['bottomLeft', 'bottomRight', 'onlyProductDetailScript'];
+
     /**
      * The widget only needs assets/markup when a logo position is configured, and by default
      * only on WooCommerce pages (shop, product, cart, checkout, account) so the third-party
@@ -20,7 +29,7 @@ class BuyerProtection
         if (self::isWooCommercePage()) {
             $checkoutSettings = new CheckoutSettings();
             $position = $checkoutSettings->findByKey('overlay_script');
-            $enabled = in_array($position, ['bottomLeft', 'bottomRight'], true);
+            $enabled = in_array($position, self::SCRIPT_POSITIONS, true);
         }
 
         return (bool) apply_filters('iyzico_buyer_protection_enabled', $enabled);
@@ -55,7 +64,15 @@ class BuyerProtection
         $token = get_option('iyzico_overlay_token');
         $position = $checkoutSettings->findByKey('overlay_script');
 
-        if ($position === 'bottomLeft' || $position === 'bottomRight') {
+        if (in_array($position, self::SCRIPT_POSITIONS, true)) {
+            // The script takes left/right; the product-detail-only setting is passed as is.
+            $scriptPosition = $position;
+            if (in_array($position, ['bottomLeft', 'onlyOverlayScript'], true)) {
+                $scriptPosition = 'left';
+            } elseif ($position === 'bottomRight') {
+                $scriptPosition = 'right';
+            }
+
             // Register first: wp_add_inline_script() silently drops data for an unknown handle.
             wp_enqueue_script(
                 'iyzico-overlay-script',
@@ -67,7 +84,7 @@ class BuyerProtection
 
             wp_add_inline_script(
                 'iyzico-overlay-script',
-                "window.iyz = { token: '" . esc_js($token) . "', position: '" . esc_js($position) . "', ideaSoft: false, pwi: true };",
+                "window.iyz = { token: '" . esc_js($token) . "', position: '" . esc_js($scriptPosition) . "', ideaSoft: false, pwi: true };",
                 'before'
             );
         }
@@ -81,6 +98,10 @@ class BuyerProtection
         $checkoutSettings = new CheckoutSettings();
         $position = $checkoutSettings->findByKey('overlay_script');
         $logoUrl = null;
+
+        if (!in_array($position, self::OVERLAY_POSITIONS, true)) {
+            return;
+        }
 
         if (has_custom_logo()) {
             $custom_logo_id = get_theme_mod('custom_logo');
@@ -123,7 +144,7 @@ class BuyerProtection
         $checkoutSettings = new CheckoutSettings();
         $position = $checkoutSettings->findByKey('overlay_script');
 
-        if ($position === 'bottomLeft' || $position === 'bottomRight') {
+        if (in_array($position, self::PRODUCT_DETAIL_POSITIONS, true)) {
             echo '<div id="iyzico-bpo2" style="margin-top: 10px;" data-widget data-type="product-detail"></div>';
         }
     }

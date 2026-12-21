@@ -12,11 +12,27 @@ class CheckoutView
     private const INFO_BOX_ID = 'infoBox';
     private const CHECKOUT_FORM_ID = 'iyzipay-checkout-form';
 
+    public const IFRAME_LOADED_ACTION = 'iyzico_iframe_loaded';
+
     private CheckoutSettings $checkoutSettings;
+
+    private int $orderId = 0;
+
+    private string $orderKey = '';
 
     public function __construct()
     {
         $this->checkoutSettings = new CheckoutSettings();
+    }
+
+    /**
+     * The order the form is for: its ID and key go with the "form loaded" notice, so only the
+     * customer holding this order's key can add that note.
+     */
+    public function setOrder(int $orderId, string $orderKey): void
+    {
+        $this->orderId = $orderId;
+        $this->orderKey = $orderKey;
     }
 
     public function renderCheckoutForm(CheckoutFormInitialize $checkoutFormInitialize): void
@@ -72,11 +88,32 @@ class CheckoutView
     {
         ?>
         <script type="text/javascript">
+            var iyzicoNotifyIframeLoaded = function () {
+                var orderId = <?php echo (int) $this->orderId; ?>;
+                var orderKey = '<?php echo esc_js($this->orderKey); ?>';
+                if (!orderId || !orderKey || window.iyzicoIframeLoadedNotified) {
+                    return;
+                }
+                window.iyzicoIframeLoadedNotified = true;
+                try {
+                    var xhr = new XMLHttpRequest();
+                    xhr.open('POST', '<?php echo esc_url(admin_url('admin-ajax.php')); ?>', true);
+                    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+                    xhr.send('action=<?php echo esc_js(self::IFRAME_LOADED_ACTION); ?>'
+                        + '&order_id=' + encodeURIComponent(orderId)
+                        + '&order_key=' + encodeURIComponent(orderKey)
+                        + '&nonce=' + encodeURIComponent('<?php echo esc_js(wp_create_nonce(self::IFRAME_LOADED_ACTION)); ?>'));
+                } catch (e) {
+                    // The note is informational only.
+                }
+            };
+
             var checkIyziInit = function () {
                 if (typeof iyziInit !== 'undefined') {
                     document.getElementById('<?php echo esc_js(self::LOADING_ID); ?>').style.display = 'none';
                     document.getElementById('<?php echo esc_js(self::INFO_BOX_ID); ?>').style.display = 'block';
                     document.getElementById('<?php echo esc_js(self::CHECKOUT_FORM_ID); ?>').style.display = 'block';
+                    iyzicoNotifyIframeLoaded();
                     return;
                 }
                 // Henüz yüklenmediyse tekrar dene
