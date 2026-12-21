@@ -1,78 +1,167 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: 2022-05-16 10:26+0000\n"
-"PO-Revision-Date: 2023-04-03 08:48+0000\n"
+"Project-Id-Version: iyzico WooCommerce 3.6.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
+"woocommerce\n"
+"POT-Creation-Date: 2026-12-21T06:49:06+00:00\n"
+"PO-Revision-Date: 2026-10-26 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: English (United States)\n"
+"Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: en_US\n"
-"Report-Msgid-Bugs-To: \n"
-"X-Loco-Version: 2.6.3; wp-6.3-alpha-55617"
+"X-Loco-Version: 2.6.3; wp-6.3-alpha-55617\n"
 
-# This file is distributed under the GNU General Public License v2 or later.
-msgid "Api Type"
-msgstr "Api Type"
+#. Plugin Name of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico WooCommerce"
+msgstr ""
 
-msgid "Api Key"
-msgstr "Api Key"
+#. Plugin URI of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "https://wordpress.org/plugins/iyzico-woocommerce"
+msgstr ""
 
+#. Description of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico Payment Gateway for WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico"
+msgstr ""
+
+#. Author URI of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "https://iyzico.com"
+msgstr ""
+
+#: includes/Checkout/CheckoutForm.php:84
+msgid "iyzico Checkout"
+msgstr "iyzico Checkout"
+
+#: includes/Checkout/CheckoutForm.php:93 includes/Pwi/Pwi.php:84
+msgid "Best Payment Solution"
+msgstr "Best Payment Solution for The Best Businesses"
+
+#: includes/Checkout/CheckoutForm.php:193
+msgid "Saved (hidden)"
+msgstr ""
+
+#: includes/Checkout/CheckoutForm.php:234 includes/Pwi/Pwi.php:97
+msgid "This order will be processed on the iyzico payment page."
+msgstr "This order will be processed on the iyzico payment page."
+
+#: includes/Checkout/CheckoutForm.php:247
+#: includes/Checkout/CheckoutForm.php:265
+#: includes/Checkout/CheckoutForm.php:361
+#: includes/Checkout/CheckoutForm.php:371
+#: includes/Checkout/CheckoutForm.php:385 includes/Checkout/CheckoutView.php:48
+#: includes/Common/Helpers/PaymentProcessor.php:1768 includes/Pwi/Pwi.php:110
+#: includes/Pwi/Pwi.php:118 includes/Pwi/Pwi.php:216 includes/Pwi/Pwi.php:226
+#: includes/Pwi/Pwi.php:250
+msgid "An unknown error occurred during the payment process. Please try again."
+msgstr ""
+"An unknown error occurred during the payment process. Please try again."
+
+#: includes/Checkout/CheckoutForm.php:416
+#: includes/Common/Helpers/PaymentProcessor.php:517
+msgid "Payment failed."
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:38
+#: includes/Common/Hooks/AdminHooks.php:112
+msgid "Regenerate webhook key"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:39
+msgid ""
+"Warning: the current webhook URL stops working immediately. Update the "
+"webhook URL in your iyzico merchant panel right after regenerating."
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:44
+msgid "Webhook URL"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:49
+msgid "Environment"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:54
+msgid "Live"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:55
+msgid "Sandbox / Test"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:59
+msgid "API Key"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:64
 msgid "Secret Key"
 msgstr "Secret Key"
 
+#: includes/Checkout/CheckoutSettings.php:66
+msgid "Leave blank to keep the saved secret key."
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:71
 msgid "Payment Value"
 msgstr "Payment Value"
 
-msgid "Payment Value Message"
-msgstr "Payment Value Message"
-
-msgid "Payment Form Description Value"
-msgstr "Payment Form Description Value"
-
-msgid "Enable/Disable"
-msgstr "Enable/Disable"
-
-msgid "Enable iyzico checkout"
-msgstr "Enable iyzico checkout"
-
-msgid "Payment Form Design"
-msgstr "Payment Form Design"
-
-msgid "Left"
-msgstr "Bottom Left"
-
-msgid "Right"
-msgstr "Bottom Right"
-
-msgid "Hide"
-msgstr "Hide"
-
-msgid "Overlay Script"
-msgstr "Overlay Script"
-
-msgid "Installment"
-msgstr "Installment"
-
-msgid "Installment Commission"
-msgstr "Installment Commission"
-
+#: includes/Checkout/CheckoutSettings.php:73
 msgid "This message will show to the user during checkout."
 msgstr "This message will show to the user during checkout."
 
+#: includes/Checkout/CheckoutSettings.php:74
+#: includes/Common/Abstracts/Config.php:46
+#: includes/Common/Abstracts/Config.php:47
+msgid "Pay with Bank/Debit Card"
+msgstr "Pay with Bank/Debit Card"
+
+#: includes/Checkout/CheckoutSettings.php:77
+msgid "Payment Form Description Value"
+msgstr "Payment Form Description Value"
+
+#: includes/Checkout/CheckoutSettings.php:79
+#: includes/Checkout/CheckoutSettings.php:96
+msgid "This controls the description which the user sees during checkout."
+msgstr "This controls the description which the user sees during checkout."
+
+#: includes/Checkout/CheckoutSettings.php:81
+#: includes/Common/Abstracts/Config.php:48
 msgid "Pay with your credit card or debit card via iyzico."
 msgstr "Pay with your credit card or debit card via iyzico."
 
-msgid ""
-"Thank you for your order, please click the button below to pay with iyzico "
-"checkout."
-msgstr ""
-"Thank you for your order, please click the button below to pay with iyzico "
-"checkout."
+#: includes/Checkout/CheckoutSettings.php:84
+msgid "Payment Form Design"
+msgstr "Payment Form Design"
 
+#: includes/Checkout/CheckoutSettings.php:88
+msgid "Responsive"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:89
+msgid "Popup"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:90
+msgid "Redirect"
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:94
+msgid "Payment Checkout Value"
+msgstr "Payment Checkout Message "
+
+#: includes/Checkout/CheckoutSettings.php:98
+#: includes/Common/Abstracts/Config.php:42
 msgid ""
 "Thank you for your order, please enter your card information in the payment "
 "form below to pay with iyzico checkout."
@@ -80,209 +169,411 @@ msgstr ""
 "Thank you for your order, please enter your card information in the payment "
 "form below to pay with iyzico checkout. "
 
-msgid "Pay With Card"
-msgstr "Pay with Credit/Bank Card"
-
+#: includes/Checkout/CheckoutSettings.php:105
 msgid "Order Status"
 msgstr "Order Status"
 
+#: includes/Checkout/CheckoutSettings.php:107
 msgid "Recommended, Default"
 msgstr "Recommended, Default"
 
-msgid "Siparişi onayla"
-msgstr "Pay with Credit/Bank Card"
-
+#: includes/Checkout/CheckoutSettings.php:111
 msgid "Default"
 msgstr "Default"
 
-msgid "Pending"
-msgstr "Pending"
-
+#: includes/Checkout/CheckoutSettings.php:112
 msgid "Processing"
 msgstr "Processing"
 
+#: includes/Checkout/CheckoutSettings.php:113
 msgid "On-Hold"
 msgstr "On-Hold"
 
+#: includes/Checkout/CheckoutSettings.php:114
 msgid "Completed"
 msgstr "Completed"
 
-msgid "Cancelled"
-msgstr "Cancelled"
-
-msgid "Refunded"
-msgstr "Refunded"
-
-msgid "Failed"
-msgstr "Failed"
-
-msgid "iyzico Protected Shopping, Shipping Tracking"
-msgstr "iyzico Protected Shopping, Shipping Tracking"
-
-msgid ""
-"By entering the shipping tracking number of this order, you can ensure your "
-"customer have real time order tracking."
-msgstr ""
-"By entering the shipping tracking number of this order, you can ensure your "
-"customer have real time order tracking."
-
-msgid "Select"
-msgstr "Select"
-
-msgid "Shipping Company"
-msgstr "Shipping Company"
-
-msgid "Shipping Tracking Number"
-msgstr "Shipping Tracking Number"
-
-msgid "Pay with iyzico"
-msgstr "Pay with iyzico"
-
-msgid "Best Payment Solution"
-msgstr "Best Payment Solution for The Best Businesses"
-
+#: includes/Checkout/CheckoutSettings.php:118
 msgid "Buyer Protection - Logo"
 msgstr "Buyer Protection - Logo"
 
-msgid "Pay with Bank/Debit Card"
-msgstr "Pay with Bank/Debit Card"
+#: includes/Checkout/CheckoutSettings.php:123
+msgid "Left"
+msgstr "Bottom Left"
 
-msgid "Banka/Kredi Kartı ile Öde"
-msgstr "Pay with Bank/Debit Card"
+#: includes/Checkout/CheckoutSettings.php:124
+msgid "Right"
+msgstr "Bottom Right"
 
-msgid "Kredi kartı veya banka kartı ile güvenli ödeme yapabilirsiniz."
-msgstr "Pay with your credit card or debit card via iyzico."
+#: includes/Checkout/CheckoutSettings.php:125
+msgid "Hide"
+msgstr "Hide"
 
-msgid "iyzico Checkout"
-msgstr "iyzico Checkout"
-
-msgid "Pay with iyzico-It’s Easy Now!"
-msgstr "Pay with iyzico-It’s Easy Now!"
-
-msgid ""
-"Webhook URL Error! Please, re-install the iyzico plugin after delete the "
-"iyzico plugin. Send an email to entegrasyon@iyzico.com"
+#: includes/Checkout/CheckoutSettings.php:129
+msgid "Payment Form Language"
 msgstr ""
-"Webhook URL Error! Please, re-install the iyzico plugin after delete the "
-"iyzico plugin. Send an email to entegrasyon@iyzico.com"
 
-msgid "Webhook Instructions"
-msgstr "Instructions and guide to"
-
-msgid "Support"
-msgstr "Support"
-
-msgid "Automatic"
-msgstr "Automatic"
-
+#: includes/Checkout/CheckoutSettings.php:134
 msgid "Turkish"
 msgstr "Turkish"
 
+#: includes/Checkout/CheckoutSettings.php:135
 msgid "English"
 msgstr "English"
 
-msgid "3D security has not been validated for your card."
-msgstr "3D security has not been validated for your card."
-
-msgid "This controls the description which the user sees during checkout."
-msgstr "This controls the description which the user sees during checkout."
-
-msgid ""
-"Your application for Shopping Loan has been received. Your application will "
-"be finalized as soon as possible."
+#: includes/Checkout/CheckoutSettings.php:139
+msgid "Affiliate Network"
 msgstr ""
-"Your application for Shopping Loan has been received. Your application will "
-"be finalized as soon as possible."
 
-msgid "*Contact to activate webhook"
-msgstr "*Contact to activate webhook "
+#: includes/Checkout/CheckoutSettings.php:142
+msgid "Payment source for agency"
+msgstr ""
 
-msgid "Payment Checkout Value"
-msgstr "Payment Checkout Message "
+#: includes/Checkout/CheckoutSettings.php:147 includes/Pwi/PwiSettings.php:18
+msgid "Enable/Disable"
+msgstr "Enable/Disable"
 
-msgid "These payment method settings are made through the admin menu."
-msgstr "These payment method settings are made through the admin menu."
+#: includes/Checkout/CheckoutSettings.php:148
+msgid "Enable iyzico Checkout Form"
+msgstr ""
 
-msgid "Click to go to settings."
-msgstr "Click to go to settings."
+#: includes/Checkout/CheckoutSettings.php:153
+msgid "Request Log"
+msgstr ""
 
-msgid "Your money safe with iyzico! Store your iyzico card and enjoy one-click payment. All your transactions under the iyzico Buyer Protection guarantee. Get live support 24/7."
-msgstr "Your money safe with iyzico! Store your iyzico card and enjoy one-click payment. All your transactions under the iyzico Buyer Protection guarantee. Get live support 24/7."
+#: includes/Checkout/CheckoutSettings.php:154
+msgid "Enable request log"
+msgstr ""
 
-msgid "Save Settings"
-msgstr "Save Settings"
+#: includes/Checkout/CheckoutSettings.php:155
+msgid "Logs are stored in a protected folder under wp-content/uploads."
+msgstr ""
 
-msgid "Permission denied."
-msgstr "Permission denied."
+#: includes/Checkout/CheckoutSettings.php:160
+msgid "Product Feed"
+msgstr ""
 
-msgid "Error"
-msgstr "Error"
+#: includes/Checkout/CheckoutSettings.php:161
+msgid "Share my product feed with iyzico"
+msgstr ""
 
-msgid "Checkout Form"
-msgstr "Checkout Form"
+#: includes/Checkout/CheckoutSettings.php:164
+msgid ""
+"When enabled, a daily product XML feed (product names, descriptions, prices, "
+"stock and images) is published under wp-content/uploads/iyzico-google-"
+"products/ and, in live mode, your store URL and the feed URL are sent to "
+"iyzico. Disabling it stops the schedule and deletes the published feed."
+msgstr ""
 
-msgid "Total Earnings (30 Days)"
-msgstr "Total Earnings (30 Days)"
+#: includes/Checkout/CheckoutSettings.php:175
+msgid "Only administrators can change this setting."
+msgstr ""
 
-msgid "Growth from Last Month"
-msgstr "Growth from Last Month"
+#: includes/Common/Abstracts/Config.php:64
+#: includes/Common/Abstracts/Config.php:65 includes/Pwi/Pwi.php:75
+msgid "Pay with iyzico"
+msgstr "Pay with iyzico"
 
-msgid "Total Orders (30 Days)"
-msgstr "Total Orders (30 Days)"
+#: includes/Common/Abstracts/Config.php:66
+msgid ""
+"Your money safe with iyzico! Store your iyzico card and enjoy one-click "
+"payment. All your transactions under the iyzico Buyer Protection guarantee. "
+"Get live support 24/7."
+msgstr ""
+"Your money safe with iyzico! Store your iyzico card and enjoy one-click "
+"payment. All your transactions under the iyzico Buyer Protection guarantee. "
+"Get live support 24/7."
 
-msgid "Last 30 Days Earnings"
-msgstr "Last 30 Days Earnings"
+#: includes/Common/Helpers/PaymentProcessor.php:98
+msgid ""
+"Payment token is missing. Please try again or contact the store owner if the "
+"problem persists."
+msgstr ""
+"Payment token is missing. Please try again or contact the store owner if the "
+"problem persists."
 
-msgid "Growth Compared to Last Month"
-msgstr "Growth Compared to Last Month"
+#: includes/Common/Helpers/PaymentProcessor.php:112
+msgid ""
+"Your payment could not be matched to an order. If you were charged, please "
+"contact the store."
+msgstr ""
 
-msgid "Number of Orders in the Last 30 Days"
-msgstr "Number of Orders in the Last 30 Days"
+#: includes/Common/Helpers/PaymentProcessor.php:210
+#: includes/Common/Helpers/PaymentProcessor.php:415
+#: includes/Common/Helpers/PaymentProcessor.php:450
+#: includes/Common/Helpers/PaymentProcessor.php:495
+msgid "Order not found."
+msgstr ""
 
-msgid "This order will be processed on the iyzico payment page."
-msgstr "This order will be processed on the iyzico payment page."
+#. translators: 1: iyzico payment ID, 2: iyzico payment status, 3: paid amount, 4: number of installments
+#: includes/Common/Helpers/PaymentProcessor.php:459
+msgid ""
+"The iyzico payment result could not be applied because another request was "
+"updating this order. iyzico result: payment ID %1$s, payment status %2$s, "
+"paid amount %3$s, installments %4$s. If the order status, installment fee or "
+"card details are missing, check the payment in the iyzico merchant panel."
+msgstr ""
 
-msgid "Token Not Found"
-msgstr "Token Not Found"
+#: includes/Common/Helpers/PaymentProcessor.php:502
+msgid ""
+"The iyzico payment result could not be confirmed: no valid answer was "
+"received from iyzico. The iyzico webhook or a manual check in the iyzico "
+"merchant panel will settle this order."
+msgstr ""
 
-msgid "Payment token is missing. Please try again or contact the store owner if the problem persists."
-msgstr "Payment token is missing. Please try again or contact the store owner if the problem persists."
+#. translators: 1: iyzico payment ID, 2: iyzico conversation ID
+#: includes/Common/Helpers/PaymentProcessor.php:628
+msgid "Payment ID: %1$s Conversation ID: %2$s"
+msgstr ""
 
-msgid "Payment process failed. Please try again or choose a different payment method."
-msgstr "Payment process failed. Please try again or choose a different payment method."
+#: includes/Common/Helpers/PaymentProcessor.php:635
+msgid "TEST PAYMENT"
+msgstr ""
 
-msgid "An unknown error occurred during the payment process. Please try again."
-msgstr "An unknown error occurred during the payment process. Please try again."
+#: includes/Common/Helpers/PaymentProcessor.php:685
+msgid "Installment Commission"
+msgstr "Installment Commission"
 
-msgid "Currently in the process of applying for a shopping loan."
-msgstr "Currently in the process of applying for a shopping loan."
-
-msgid "The shopping credit transaction has been initiated."
-msgstr "The shopping credit transaction has been initiated."
-
-msgid "Refunded %s"
-msgstr "Refunded %s"
-
-msgid "The shopping loan transaction was completed successfully."
-msgstr "The shopping loan transaction was completed successfully."
-
-msgid "The bank transfer transaction was completed successfully."
-msgstr "The bank transfer transaction was completed successfully."
-
-msgid "The balance payment transaction was completed successfully."
-msgstr "The balance payment transaction was completed successfully."
-
-msgid "The BKM Express transaction was completed successfully."
-msgstr "The BKM Express transaction was completed successfully."
-
+#: includes/Common/Helpers/PaymentProcessor.php:810
+#: includes/Common/Helpers/PaymentProcessor.php:1965
 msgid "iyzico Bank transfer/EFT payment is pending."
 msgstr "iyzico Bank transfer/EFT payment is pending."
 
+#: includes/Common/Helpers/PaymentProcessor.php:816
+#: includes/Common/Helpers/PaymentProcessor.php:1966
+msgid "The shopping credit transaction has been initiated."
+msgstr "The shopping credit transaction has been initiated."
+
+#. translators: 1: iyzico payment ID, 2: payment method the order had been switched to
+#: includes/Common/Helpers/PaymentProcessor.php:996
+msgid ""
+"iyzico payment %1$s paid this order, which had been switched to another "
+"payment method (%2$s). The payment method was set back to iyzico, so refunds "
+"made from WooCommerce go to payment %1$s. If the customer also pays with "
+"%2$s, refund one of the two payments."
+msgstr ""
+
+#. translators: 1: iyzico payment ID that paid the order, 2: comma-separated iyzico payment IDs held earlier on the order
+#: includes/Common/Helpers/PaymentProcessor.php:1005
+msgid ""
+"iyzico payment %1$s paid this order. The iyzico payments held earlier on "
+"this order (%2$s) were not applied: refund them in the iyzico merchant panel "
+"unless that was already done. Refunds made from WooCommerce go to payment "
+"%1$s."
+msgstr ""
+
+#. translators: 1: basket ID returned by iyzico, 2: WooCommerce order ID
+#: includes/Common/Helpers/PaymentProcessor.php:1053
+msgid "basket ID %1$s in the iyzico result, %2$s expected"
+msgstr ""
+
+#. translators: 1: currency returned by iyzico, 2: order currency
+#: includes/Common/Helpers/PaymentProcessor.php:1065
+msgid "currency %1$s in the iyzico result, %2$s on the order"
+msgstr ""
+
+#. translators: 1: order total when the payment form was created, 2: current order total
+#: includes/Common/Helpers/PaymentProcessor.php:1084
+msgid "order total %1$s when the payment form was created, %2$s now"
+msgstr ""
+
+#. translators: 1: paid amount returned by iyzico, 2: order total when the payment form was created
+#: includes/Common/Helpers/PaymentProcessor.php:1094
+msgid "paid amount %1$s in the iyzico result is less than the order total %2$s"
+msgstr ""
+
+#. translators: 1: price returned by iyzico, 2: expected price
+#: includes/Common/Helpers/PaymentProcessor.php:1103
+msgid "price %1$s in the iyzico result, %2$s expected"
+msgstr ""
+
+#. translators: 1: paid amount returned by iyzico, 2: price returned by iyzico
+#: includes/Common/Helpers/PaymentProcessor.php:1112
+msgid "paid amount %1$s in the iyzico result is less than the price %2$s"
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1120
+msgid ""
+"the iyzico response signature does not match, so the result could not be "
+"authenticated"
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1161
+msgid ""
+"The iyzico response signature did not match. The payment was applied because "
+"signature enforcement is turned off; check the payment in the iyzico "
+"merchant panel."
+msgstr ""
+
+#. translators: 1: iyzico payment ID, 2: list of mismatches
+#: includes/Common/Helpers/PaymentProcessor.php:1189
+msgid ""
+"iyzico payment %1$s was recorded but does not match this order: %2$s. The "
+"order was not marked as paid. Check the payment in the iyzico merchant "
+"panel, then complete the order or refund the payment."
+msgstr ""
+
+#. translators: 1: iyzico payment ID iyzico rejected, 2: comma-separated iyzico payment IDs still under review
+#: includes/Common/Helpers/PaymentProcessor.php:1246
+msgid ""
+"iyzico rejected payment %1$s in its fraud review; it was not applied to this "
+"order. iyzico still reviews payment %2$s on this order: do not ship the "
+"order until iyzico approves that payment."
+msgstr ""
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:1253
+msgid ""
+"iyzico rejected payment %s in its fraud review. The order was not marked as "
+"paid and must not be shipped. Check the payment under Suspicious "
+"Transactions in the iyzico merchant panel, then cancel the order."
+msgstr ""
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:1259
+msgid ""
+"iyzico payment %s is under fraud review by iyzico. The order was not marked "
+"as paid; do not ship it until iyzico approves the payment. Check the payment "
+"under Suspicious Transactions in the iyzico merchant panel, then complete or "
+"cancel the order."
+msgstr ""
+
+#. translators: 1: new iyzico payment ID, 2: paid amount, 3: currency, 4: iyzico payment ID the order is settled with
+#: includes/Common/Helpers/PaymentProcessor.php:1438
+msgid ""
+"Duplicate payment: iyzico payment %1$s (%2$s %3$s) was received for this "
+"order, which was already paid with iyzico payment %4$s. The customer may "
+"have been charged twice. Refund payment %1$s in the iyzico merchant panel; "
+"refunds made from WooCommerce go to payment %4$s."
+msgstr ""
+
+#. translators: 1: iyzico payment ID, 2: paid amount, 3: currency, 4: payment method of the order, 5: transaction ID of the order
+#: includes/Common/Helpers/PaymentProcessor.php:1516
+msgid ""
+"Duplicate payment: iyzico payment %1$s (%2$s %3$s) was received for this "
+"order, which was already paid by other means (payment method: %4$s, "
+"transaction ID: %5$s). The customer may have been charged twice. The iyzico "
+"payment was not applied to the order: unless the order was paid with it, "
+"refund it in the iyzico merchant panel."
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1714
+msgid ""
+"We are still confirming your payment with iyzico. Your order will be updated "
+"as soon as iyzico confirms it; please contact us before trying to pay again."
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1896
+msgid "This payment was confirmed via webhook."
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1897
+msgid "The shopping loan transaction was completed successfully."
+msgstr "The shopping loan transaction was completed successfully."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1898
+msgid "The bank transfer transaction was completed successfully."
+msgstr "The bank transfer transaction was completed successfully."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1899
+msgid "The balance payment transaction was completed successfully."
+msgstr "The balance payment transaction was completed successfully."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1900
+msgid "The BKM Express transaction was completed successfully."
+msgstr "The BKM Express transaction was completed successfully."
+
+#. translators: %s: iyzico webhook event type, e.g. CONTACTLESS_AUTH
+#: includes/Common/Helpers/PaymentProcessor.php:1910
+msgid "This payment was confirmed via iyzico webhook (%s)."
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1918
+msgid "The shopping loan transaction failed."
+msgstr ""
+
+#: includes/Common/Helpers/PaymentProcessor.php:1967
+msgid "Currently in the process of applying for a shopping loan."
+msgstr "Currently in the process of applying for a shopping loan."
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:2106
+msgid "iyzico payment %s was confirmed by a later check with iyzico."
+msgstr ""
+
+#: includes/Common/Helpers/RefundProcessor.php:48
+msgid "iyzico payment record not found for this order."
+msgstr ""
+
+#. translators: %s: refunded amount
+#: includes/Common/Helpers/RefundProcessor.php:91
+msgid "Refunded %s"
+msgstr "Refunded %s"
+
+#: includes/Common/Helpers/RefundProcessor.php:106
+msgid "Refund failed."
+msgstr ""
+
+#. translators: %s: error message returned by iyzico
+#: includes/Common/Helpers/RefundProcessor.php:112
+msgid "iyzico refund failed: %s"
+msgstr ""
+
+#: includes/Common/Helpers/RefundProcessor.php:141
+msgid "iyzico payment ID not found for this order."
+msgstr ""
+
+#. translators: 1: refund amount, 2: iyzico payment ID
+#: includes/Common/Helpers/RefundProcessor.php:177
+msgid ""
+"iyzico refund result unknown for %1$s (payment ID %2$s): no valid response "
+"was received from iyzico. Confirm the refund in the iyzico merchant panel "
+"before retrying, or the amount may be refunded twice."
+msgstr ""
+
+#: includes/Common/Helpers/RefundProcessor.php:185
+msgid ""
+"iyzico refund result unknown: no valid response was received from iyzico. "
+"Confirm the refund in the iyzico merchant panel before retrying."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:54
+msgid "You do not have permission to regenerate the webhook URL."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:82
+msgid ""
+"The iyzico webhook URL has been regenerated and the old URL no longer works. "
+"Copy the new webhook URL below and update it in the iyzico merchant panel, "
+"otherwise iyzico notifications will not reach your store."
+msgstr ""
+
+#: includes/Common/Hooks/AdminHooks.php:107
+msgid ""
+"Your iyzico webhook URL uses a short key from an older plugin version. "
+"Regenerate it in the iyzico settings and enter the new webhook URL in the "
+"iyzico merchant panel."
+msgstr ""
+
+#: includes/Core/Plugin.php:375
+msgid "Settings"
+msgstr ""
+
+#: includes/Core/Plugin.php:380
+msgid "Docs"
+msgstr ""
+
+#: includes/Core/Plugin.php:385
+msgid "Support"
+msgstr "Support"
+
+#: includes/Pwi/PwiSettings.php:19
 msgid "Enable Pay with iyzico"
 msgstr "Enable Pay with iyzico"
 
-msgid "Cargo Campaign"
-msgstr "Cargo Campaign"
-
-msgid "Enable Cargo Campaign"
-msgstr "Enable Cargo Campaign"
+#. translators: 1: required PHP version, 2: current PHP version
+#: woocommerce-gateway-iyzico.php:68
+msgid ""
+"iyzico WooCommerce requires PHP %1$s or newer and is inactive on this site "
+"(PHP %2$s). Payments are not being processed."
+msgstr ""

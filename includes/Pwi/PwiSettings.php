@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Pwi;
 
+defined('ABSPATH') || exit;
+
 use Iyzico\IyzipayWoocommerce\Common\Abstracts\Config;
 
 class PwiSettings extends Config

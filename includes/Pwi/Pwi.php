@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Pwi;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use Iyzico\IyzipayWoocommerce\Admin\SettingsPage;
 use Iyzico\IyzipayWoocommerce\Checkout\CheckoutSettings;
@@ -10,12 +12,11 @@ use Iyzico\IyzipayWoocommerce\Common\Helpers\DataFactory;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\Logger;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\PriceHelper;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\RefundProcessor;
-use Iyzico\IyzipayWoocommerce\Common\Helpers\SignatureChecker;
-use Iyzico\IyzipayWoocommerce\Common\Helpers\VersionChecker;
 use Iyzico\IyzipayWoocommerce\Database\DatabaseManager;
 use Iyzipay\Model\PayWithIyzicoInitialize;
 use Iyzipay\Options;
 use Iyzipay\Request\CreatePayWithIyzicoInitializeRequest;
+use Throwable;
 use WC_Payment_Gateway;
 
 class Pwi extends WC_Payment_Gateway
@@ -26,12 +27,10 @@ class Pwi extends WC_Payment_Gateway
     public $form_fields;
     public $logger;
     public $cookieManager;
-    public $versionChecker;
     public $priceHelper;
     public $checkoutSettings;
     public $pwiDataFactory;
     public $refundProcessor;
-    public $signatureChecker;
     public $adminSettings;
     public $databaseManager;
 
@@ -59,10 +58,8 @@ class Pwi extends WC_Payment_Gateway
         $this->databaseManager = new DatabaseManager();
         $this->logger = new Logger();
         $this->cookieManager = new CookieManager();
-        $this->versionChecker = new VersionChecker();
         $this->priceHelper = new PriceHelper();
         $this->checkoutSettings = new CheckoutSettings();
-        $this->signatureChecker = new SignatureChecker();
         $this->adminSettings = new SettingsPage();
 
         $this->pwiDataFactory = new DataFactory();
@@ -91,7 +88,12 @@ class Pwi extends WC_Payment_Gateway
     {
         try {
             $this->order = wc_get_order($order_id);
-            $this->order->set_payment_method('iyzico');
+
+            if ($this->order->get_payment_method() !== $this->id) {
+                $this->order->set_payment_method($this);
+                $this->order->save();
+            }
+
             $this->order->add_order_note(__(
                 "This order will be processed on the iyzico payment page.",
                 "iyzico-woocommerce"
@@ -99,28 +101,43 @@ class Pwi extends WC_Payment_Gateway
 
             $pwiInitialize = $this->create_payment($order_id);
             if ($pwiInitialize->getStatus() !== 'failure') {
-                $paymentPageUrl = $pwiInitialize->getPayWithIyzicoPageUrl();
+                $paymentPageUrl = (string) $pwiInitialize->getPayWithIyzicoPageUrl();
                 return $this->redirect_to_iyzico($paymentPageUrl);
             }
+
+            $errorMessage = $pwiInitialize->getErrorMessage();
+            wc_add_notice(
+                $errorMessage ?: __("An unknown error occurred during the payment process. Please try again.", "iyzico-woocommerce"),
+                'error'
+            );
         } catch (Exception $e) {
             wc_add_notice($e->getMessage(), 'error');
+        } catch (Throwable $e) {
+            // Internal errors are logged, not shown to the customer.
+            $this->logger->error('process_payment failed: '.$e->getMessage());
+            wc_add_notice(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ), 'error');
         }
+
+        return ['result' => 'failure'];
     }
 
     protected function create_payment($orderId)
     {
-        $this->versionChecker->check();
         $this->cookieManager->setWooCommerceSessionCookie();
 
-        // Get WC, Customer, Cart, Order, Currency, Checkout Data, Price and PaidPrice
+        // Get WC, Customer, Order, Currency, Checkout Data, Price and PaidPrice
         global $woocommerce;
         $customer = wp_get_current_user();
-        $cart = $woocommerce->cart->get_cart();
         $order = wc_get_order($orderId);
-        $checkoutData = $this->pwiDataFactory->prepareCheckoutData($customer, $order, $cart);
-        $currency = get_woocommerce_currency();
+        $checkoutData = $this->pwiDataFactory->prepareCheckoutData($customer, $order);
+        // The order's own currency, not the session's (multi-currency plugins can differ).
+        $currency = $order->get_currency();
         $price = $this->pwiDataFactory->createPrice($checkoutData['basketItems']);
-        $paidPrice = $this->priceHelper->priceParser(round($order->get_total(), 2));
+        $orderTotal = number_format((float) $order->get_total(), 2, '.', '');
+        $paidPrice = $this->priceHelper->priceParser($orderTotal);
         $callbackUrl = add_query_arg('wc-api', 'iyzipay', $order->get_checkout_order_received_url());
         $conversationId = uniqid(strval($orderId));
 
@@ -167,24 +184,52 @@ class Pwi extends WC_Payment_Gateway
 
         // Check Request Logs Settings
         $isSave = $this->checkoutSettings->findByKey('request_log_enabled');
-        $isSave === 'yes' ? $this->logger->info("CheckoutFormInitialize Request: ".$request->toJsonString()) : null;
+        $isSave === 'yes' ? $this->logger->info("CheckoutFormInitialize Request: ".$this->pwiDataFactory->maskRequestForLog($request->toJsonString())) : null;
 
         // Payment Initialize Request Response
         $response = PayWithIyzicoInitialize::create($request, $options);
 
-        // Save iyzico Order Table
+        // Save iyzico Order Table; total_amount is the reference amount for settlement checks.
         $token = $response->getToken();
         $status = $response->getStatus();
 
-        $this->databaseManager->createOrUpdateOrder(
+        $saved = $this->databaseManager->createOrUpdateOrder(
             null,
             $orderId,
             $conversationId,
             $token,
-            $paidPrice,
+            $orderTotal,
             $status,
             null
         );
+
+        if ($status !== 'success') {
+            // iyzico's reason is for the merchant (log); the customer gets the generic message.
+            $this->logger->error(sprintf(
+                'create_payment: iyzico did not start the Pay with iyzico payment for order %s (conversationId %s, status %s): [%s] %s',
+                $orderId,
+                $conversationId,
+                is_scalar($status) ? (string) $status : 'none',
+                (string) $response->getErrorCode(),
+                preg_replace('/[\r\n]+/', ' ', (string) ($response->getErrorMessage() ?: 'no response'))
+            ));
+            $response->setErrorMessage(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ));
+        }
+
+        // Callback and webhooks match a payment only through this row; without it the page is withheld.
+        if (!$saved && $status !== 'failure' && is_scalar($token) && (string) $token !== '') {
+            $this->logger->error('create_payment: iyzico order row could not be saved for order '.$orderId.', payment page withheld');
+            $response->setStatus('failure');
+            $response->setErrorMessage(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ));
+            $response->setPayWithIyzicoContent(null);
+            $response->setPaymentPageUrl(null);
+        }
 
         return $response;
     }
@@ -194,13 +239,22 @@ class Pwi extends WC_Payment_Gateway
         $options = new Options();
         $options->setApiKey($this->checkoutSettings->findByKey('api_key'));
         $options->setSecretKey($this->checkoutSettings->findByKey('secret_key'));
-        $options->setBaseUrl($this->checkoutSettings->findByKey('api_type'));
+        $options->setBaseUrl($this->checkoutSettings->getApiBaseUrl());
 
         return $options;
     }
 
     public function redirect_to_iyzico(string $paymentPageUrl)
     {
+        if (strlen($paymentPageUrl) === 0) {
+            wc_add_notice(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ), 'error');
+
+            return ['result' => 'failure'];
+        }
+
         return [
             'result' => 'success',
             'redirect' => $paymentPageUrl
@@ -214,48 +268,8 @@ class Pwi extends WC_Payment_Gateway
 
     public function admin_options()
     {
-        ob_start();
+        // WooCommerce's own escaped settings markup, printed as core gateways do.
         parent::admin_options();
-        $parent_options = ob_get_contents();
-        ob_end_clean();
-
-        $allowed_html = [
-            'form' => ['method' => [], 'action' => [], 'id' => [], 'class' => [], 'enctype' => []],
-            'nav' => ['class' => []],
-            'a' => ['href' => [], 'class' => [], 'aria-label' => [], 'target' => [], 'rel' => []],
-            'h1' => ['class' => []],
-            'h2' => ['class' => []],
-            'h3' => ['class' => [], 'id' => []],
-            'table' => ['class' => []],
-            'tbody' => [],
-            'tr' => ['valign' => []],
-            'th' => ['scope' => [], 'class' => []],
-            'td' => ['class' => []],
-            'fieldset' => [],
-            'legend' => ['class' => []],
-            'label' => ['for' => [], 'class' => []],
-            'input' => [
-                'type' => [], 'name' => [], 'value' => [], 'class' => [], 'id' => [], 'placeholder' => [],
-                'style' => [], 'checked' => [], 'maxlength' => []
-            ],
-            'select' => ['name' => [], 'class' => [], 'id' => [], 'style' => []],
-            'option' => ['value' => [], 'selected' => []],
-            'p' => ['class' => [], 'style' => []],
-            'strong' => [],
-            'span' => ['class' => [], 'aria-label' => [], 'tabindex' => []],
-            'button' => ['name' => [], 'class' => [], 'type' => [], 'value' => [], 'disabled' => []],
-            'input' => [
-                'type' => [], 'name' => [], 'value' => [], 'id' => [], 'class' => [], 'style' => [], 'checked' => [],
-                'maxlength' => []
-            ],
-            'div' => ['class' => [], 'id' => [], 'style' => []],
-            'img' => ['src' => [], 'style' => []],
-            'link' => ['rel' => [], 'href' => [], 'type' => []],
-            'script' => ['src' => [], 'type' => []],
-            'style' => [],
-        ];
-
-        echo wp_kses($parent_options, $allowed_html);
         $this->adminSettings->getHtmlContent();
     }
 }

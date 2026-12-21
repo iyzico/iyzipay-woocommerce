@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Helpers;
 
+defined('ABSPATH') || exit;
+
 class VersionChecker
 {
 
@@ -12,23 +14,25 @@ class VersionChecker
         $this->logger = new Logger();
     }
 
-    public function check()
+    /**
+     * @param string|null $apiBaseUrl Configured iyzico host to probe; defaults to live.
+     */
+    public function check($apiBaseUrl = null)
     {
         $this->checkPhpVersion();
-        $this->checkTlsVersion();
+        $this->checkTlsVersion($apiBaseUrl);
     }
 
     private function checkPhpVersion()
     {
-        $requiredPhpVersion = 7.4;
-        if (phpversion() < $requiredPhpVersion) {
-            $this->logger->error('Required PHP 7.4 and greater for iyzico WooCommerce Payment Gateway');
+        if (version_compare(PHP_VERSION, '8.2', '<')) {
+            $this->logger->error('Required PHP 8.2 and greater for iyzico WooCommerce Payment Gateway');
         }
     }
 
-    private function checkTlsVersion()
+    private function checkTlsVersion($apiBaseUrl = null)
     {
-        $tlsVerifier = new TlsVerifier();
+        $tlsVerifier = new TlsVerifier($apiBaseUrl);
         $currentTlsVersion = $tlsVerifier->verifyAndGetVersion();
         $requiredTlsVersion = 1.2;
 

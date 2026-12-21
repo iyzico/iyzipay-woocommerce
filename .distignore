@@ -1,0 +1,56 @@
+# Paths excluded from the release zip.
+# Read by bin/build-zip.sh (rsync --exclude-from) and by `wp dist-archive`.
+# A leading "/" anchors a pattern to the plugin root; patterns without a slash
+# match at any depth. Keep in sync with the export-ignore lines in .gitattributes.
+
+# Repository and OS metadata
+.git*
+.distignore
+.DS_Store
+._*
+Thumbs.db
+.idea
+.vscode
+*.swp
+*~
+
+# Development, build and planning files
+/bin
+/tests
+/.dev
+/dist
+/node_modules
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/phpunit.xml
+/phpunit.xml.dist
+/phpcs.xml
+/phpcs.xml.dist
+/.phpcs.xml.dist
+/phpstan.neon
+/phpstan.neon.dist
+/REMEDIATION-PLAN.md
+*.zip
+*.log
+
+# iyzipay-php SDK: only src/, IyzipayBootstrap.php and LICENSE are kept.
+# samples/ are directly web-reachable scripts without an ABSPATH guard.
+/vendor/iyzico/iyzipay-php/samples
+/vendor/iyzico/iyzipay-php/tests
+/vendor/iyzico/iyzipay-php/README.md
+/vendor/iyzico/iyzipay-php/composer.json
+/vendor/iyzico/iyzipay-php/phpunit.xml
+/vendor/iyzico/iyzipay-php/phpunit.xml.dist
+
+# Same clutter in any other Composer package added later
+/vendor/*/*/samples
+/vendor/*/*/sample
+/vendor/*/*/examples
+/vendor/*/*/example
+/vendor/*/*/tests
+/vendor/*/*/test
+/vendor/*/*/docs
+/vendor/*/*/doc
+/vendor/bin

@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Checkout;
 
+defined('ABSPATH') || exit;
+
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 
 /**
@@ -34,19 +36,20 @@ class BlocksCheckoutMethod extends AbstractPaymentMethodType
     public function get_payment_method_script_handles(): array
     {
         $dependencies = [];
-        $version = time();
+        $version = IYZICO_PLUGIN_VERSION;
 
-        $path = plugin_dir_path(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.asset.php';
+        $path = plugin_dir_path(IYZICO_PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.asset.php';
 
         if (file_exists($path)) {
             $asset = require $path;
-            $version = filemtime(plugin_dir_path(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js');
-            $dependencies = is_null($asset['dependencies']);
+            $dependencies = $asset['dependencies'] ?? [];
+            $version = $asset['version'] ?? $version;
         }
 
+        // Both iyzico and PWI are registered by the same bundle, so they share one handle.
         wp_register_script(
             'wc-iyzico-blocks-integration',
-            plugin_dir_url(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js',
+            plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js',
             $dependencies,
             $version,
             true
@@ -59,12 +62,13 @@ class BlocksCheckoutMethod extends AbstractPaymentMethodType
     {
         $title = $this->settings['title'];
         $description = $this->settings['description'];
-        $image = plugin_dir_url(PLUGIN_BASEFILE).'assets/images/cards.png';
+        $image = plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/images/cards.png';
 
         return [
             'title' => $title,
             'description' => $description,
-            'icon' => $image
+            'icon' => $image,
+            'supports' => ['products'],
         ];
     }
 }

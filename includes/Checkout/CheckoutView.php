@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Checkout;
 
+defined('ABSPATH') || exit;
+
 use Iyzipay\Model\CheckoutFormInitialize;
 
 class CheckoutView
@@ -41,7 +43,12 @@ class CheckoutView
 
             $this->renderUiControlScript();
         } else {
-            echo esc_html($checkoutFormInitialize->getErrorMessage());
+            // A transport failure has no error message; never leave the receipt page blank.
+            $errorMessage = $checkoutFormInitialize->getErrorMessage();
+            echo esc_html($errorMessage ?: __(
+                'An unknown error occurred during the payment process. Please try again.',
+                'iyzico-woocommerce'
+            ));
         }
     }
 

@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Traits;
 
+defined('ABSPATH') || exit;
+
 trait PluginLoader
 {
     private static $instance = null;

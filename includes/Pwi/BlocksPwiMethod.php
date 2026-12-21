@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Pwi;
 
+defined('ABSPATH') || exit;
+
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 use Iyzico\IyzipayWoocommerce\Checkout\CheckoutSettings;
 
@@ -38,25 +40,26 @@ class BlocksPwiMethod extends AbstractPaymentMethodType
     public function get_payment_method_script_handles(): array
     {
         $dependencies = [];
-        $version = time();
+        $version = IYZICO_PLUGIN_VERSION;
 
-        $path = plugin_dir_path(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.asset.php';
+        $path = plugin_dir_path(IYZICO_PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.asset.php';
 
         if (file_exists($path)) {
             $asset = require $path;
-            $version = filemtime(plugin_dir_path(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js');
-            $dependencies = is_null($asset['dependencies']);
+            $dependencies = $asset['dependencies'] ?? [];
+            $version = $asset['version'] ?? $version;
         }
 
+        // Both iyzico and PWI are registered by the same bundle, so they share one handle.
         wp_register_script(
-            'wc-pwi-blocks-integration',
-            plugin_dir_url(PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js',
+            'wc-iyzico-blocks-integration',
+            plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/blocks/woocommerce/blocks.js',
             $dependencies,
             $version,
             true
         );
 
-        return ['wc-pwi-blocks-integration'];
+        return ['wc-iyzico-blocks-integration'];
     }
 
     public function get_payment_method_data(): array
@@ -66,20 +69,21 @@ class BlocksPwiMethod extends AbstractPaymentMethodType
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
         $description = __($this->settings['description'], 'iyzico-woocommerce');
         $lang = "TR";
-        $image_path = plugin_dir_url(PLUGIN_BASEFILE).'assets/images/pwi_tr.png';
+        $image_path = plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/images/pwi_tr.png';
 
         if (strlen($this->checkoutSettings->findByKey('form_language')) > 0) {
             $lang = $this->checkoutSettings->findByKey('form_language');
         }
 
         if ($lang == "EN") {
-            $image_path = plugin_dir_url(PLUGIN_BASEFILE).'assets/images/pwi_en.png';
+            $image_path = plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/images/pwi_en.png';
         }
 
         return [
             'title' => $title,
             'description' => $description,
-            'icon' => $image_path
+            'icon' => $image_path,
+            'supports' => ['products'],
         ];
     }
 }

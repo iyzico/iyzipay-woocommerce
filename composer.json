@@ -1,5 +1,18 @@
 {
-    "require-dev": {
+    "name": "iyzico/iyzipay-woocommerce",
+    "description": "iyzico Payment Gateway for WooCommerce.",
+    "type": "wordpress-plugin",
+    "license": "LGPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
         "iyzico/iyzipay-php": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Iyzico\\IyzipayWoocommerce\\": "includes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
     }
 }

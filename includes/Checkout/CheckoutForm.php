@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Checkout;
 
+defined('ABSPATH') || exit;
+
 use Exception;
 use Iyzico\IyzipayWoocommerce\Admin\SettingsPage;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\CookieManager;
@@ -17,6 +19,7 @@ use Iyzipay\Model\ProtectedOverleyScript;
 use Iyzipay\Options;
 use Iyzipay\Request\CreateCheckoutFormInitializeRequest;
 use Iyzipay\Request\RetrieveProtectedOverleyScriptRequest;
+use Throwable;
 use WC_Payment_Gateway;
 
 class CheckoutForm extends WC_Payment_Gateway
@@ -63,7 +66,6 @@ class CheckoutForm extends WC_Payment_Gateway
         $this->databaseManager = new DatabaseManager();
         $this->logger = new Logger();
         $this->cookieManager = new CookieManager();
-        $this->versionChecker = new VersionChecker();
         $this->priceHelper = new PriceHelper();
         $this->paymentProcessor = new PaymentProcessor();
         $this->checkoutDataFactory = new DataFactory();
@@ -93,19 +95,109 @@ class CheckoutForm extends WC_Payment_Gateway
 
     public function admin_overlay_script()
     {
+        // Nothing to fetch without credentials.
+        if (!$this->checkoutSettings->findByKey('api_key') || !$this->checkoutSettings->findByKey('secret_key')) {
+            return true;
+        }
+
         $overlayScriptRequest = new RetrieveProtectedOverleyScriptRequest();
-        $overlayScriptRequest->setLocale($this->checkoutSettings->findByKey('form_language') || "tr");
+        $overlayScriptRequest->setLocale(strtolower((string) $this->checkoutSettings->findByKey('form_language')) ?: 'tr');
         $overlayScriptRequest->setConversationId(wp_rand(100000, 999999));
-        $overlayScriptRequest->setLocale($this->checkoutSettings->findByKey('overlay_script'));
+        $overlayScriptRequest->setPosition($this->checkoutSettings->findByKey('overlay_script'));
 
-        $overlayScriptResponse = ProtectedOverleyScript::retrieve($overlayScriptRequest, $this->create_options());
+        // Runs inside the settings save: a provider outage must not break saving.
+        try {
+            $overlayScriptResponse = ProtectedOverleyScript::retrieve($overlayScriptRequest, $this->create_options());
+        } catch (Throwable $e) {
+            $this->logger->error('Overlay script retrieve failed: '.$e->getMessage());
+            return true;
+        }
 
-        if ($overlayScriptResponse->getProtectedShopId() !== null) {
-            esc_js($overlayScriptResponse->getProtectedShopId());
-            update_option('iyzico_overlay_token', $overlayScriptResponse->getProtectedShopId());
+        $protectedShopId = $overlayScriptResponse->getProtectedShopId();
+        if ($protectedShopId !== null && $protectedShopId !== '') {
+            update_option('iyzico_overlay_token', sanitize_text_field((string) $protectedShopId), true);
+        } elseif ($overlayScriptResponse->getStatus() !== 'success') {
+            $this->logger->warn('Overlay script retrieve returned no shop id: '.(string) $overlayScriptResponse->getErrorMessage());
         }
 
         return true;
+    }
+
+    /**
+     * Runs the TLS probe on settings save instead of on the payment path.
+     */
+    public function process_admin_options()
+    {
+        $saved = parent::process_admin_options();
+
+        if ($this->versionChecker === null) {
+            $this->versionChecker = new VersionChecker();
+        }
+        $this->versionChecker->check($this->checkoutSettings->findByKey('api_type'));
+
+        return $saved;
+    }
+
+    /**
+     * Only a known iyzico host can be saved, and only by an administrator.
+     */
+    public function validate_api_type_field($key, $value)
+    {
+        $fields = $this->get_form_fields();
+        $options = isset($fields[$key]['options']) ? $fields[$key]['options'] : [];
+        $value = is_string($value) ? wp_unslash($value) : '';
+
+        if (current_user_can('manage_options') && array_key_exists($value, $options)) {
+            return $value;
+        }
+
+        $stored = $this->get_option($key);
+
+        return is_string($stored) && array_key_exists($stored, $options) ? $stored : ($fields[$key]['default'] ?? '');
+    }
+
+    public function validate_api_key_field($key, $value)
+    {
+        if (!current_user_can('manage_options')) {
+            return $this->get_option($key);
+        }
+
+        return $this->validate_text_field($key, $value);
+    }
+
+    /**
+     * The secret is rendered empty, so a blank submit keeps the stored one.
+     */
+    public function validate_secret_key_field($key, $value)
+    {
+        $value = $this->validate_password_field($key, is_string($value) ? $value : '');
+
+        if ($value === '' || !current_user_can('manage_options')) {
+            return $this->get_option($key);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Never print the stored secret into the settings page source.
+     */
+    public function generate_password_html($key, $data)
+    {
+        if ($key !== 'secret_key') {
+            return parent::generate_password_html($key, $data);
+        }
+
+        $settings = $this->settings;
+        if ((string) $this->get_option($key) !== '') {
+            $data['placeholder'] = __('Saved (hidden)', 'iyzico-woocommerce');
+        }
+
+        $this->settings[$key] = '';
+        $html = parent::generate_password_html($key, $data);
+        $this->settings = $settings;
+
+        return $html;
     }
 
     protected function create_options()
@@ -113,7 +205,7 @@ class CheckoutForm extends WC_Payment_Gateway
         $options = new Options();
         $options->setApiKey($this->checkoutSettings->findByKey('api_key'));
         $options->setSecretKey($this->checkoutSettings->findByKey('secret_key'));
-        $options->setBaseUrl($this->checkoutSettings->findByKey('api_type'));
+        $options->setBaseUrl($this->checkoutSettings->getApiBaseUrl());
 
         return $options;
     }
@@ -144,9 +236,19 @@ class CheckoutForm extends WC_Payment_Gateway
                     "iyzico-woocommerce"
                 ));
                 $checkoutFormInitialize = $this->create_payment($order_id);
-                $paymentPageUrl = $checkoutFormInitialize->getPaymentPageUrl();
+                if ($checkoutFormInitialize->getStatus() !== 'failure') {
+                    // No page URL (unknown result) becomes '' and redirect_to_iyzico() shows a notice.
+                    $paymentPageUrl = (string) $checkoutFormInitialize->getPaymentPageUrl();
+                    return $this->redirect_to_iyzico($paymentPageUrl);
+                }
 
-                return $this->redirect_to_iyzico($paymentPageUrl);
+                $errorMessage = $checkoutFormInitialize->getErrorMessage();
+                wc_add_notice(
+                    $errorMessage ?: __("An unknown error occurred during the payment process. Please try again.", "iyzico-woocommerce"),
+                    'error'
+                );
+
+                return ['result' => 'failure'];
             }
 
             return [
@@ -157,23 +259,32 @@ class CheckoutForm extends WC_Payment_Gateway
             wc_add_notice($e->getMessage(), 'error');
 
             return ['result' => 'failure'];
+        } catch (Throwable $e) {
+            // Internal errors are logged, not shown to the customer.
+            $this->logger->error('process_payment failed: '.$e->getMessage());
+            wc_add_notice(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ), 'error');
+
+            return ['result' => 'failure'];
         }
     }
 
     protected function create_payment($orderId)
     {
-        $this->versionChecker->check();
         $this->cookieManager->setWooCommerceSessionCookie();
 
-        // Get WC, Customer, Cart, Order, Currency, Checkout Data, Price and PaidPrice
+        // Get WC, Customer, Order, Currency, Checkout Data, Price and PaidPrice
         global $woocommerce;
         $customer = wp_get_current_user();
-        $cart = $woocommerce->cart->get_cart();
         $order = wc_get_order($orderId);
-        $checkoutData = $this->checkoutDataFactory->prepareCheckoutData($customer, $order, $cart);
-        $currency = get_woocommerce_currency();
+        $checkoutData = $this->checkoutDataFactory->prepareCheckoutData($customer, $order);
+        // The order's own currency, not the session's (multi-currency plugins can differ).
+        $currency = $order->get_currency();
         $price = $this->checkoutDataFactory->createPrice($checkoutData['basketItems']);
-        $paidPrice = $this->priceHelper->priceParser(round($order->get_total(), 2));
+        $orderTotal = number_format((float) $order->get_total(), 2, '.', '');
+        $paidPrice = $this->priceHelper->priceParser($orderTotal);
         $callbackUrl = add_query_arg('wc-api', 'iyzipay', $order->get_checkout_order_received_url());
         $conversationId = uniqid(strval($orderId));
 
@@ -219,23 +330,51 @@ class CheckoutForm extends WC_Payment_Gateway
 
         // Check Request Logs Settings
         $isSave = $this->checkoutSettings->findByKey('request_log_enabled');
-        $isSave === 'yes' ? $this->logger->info("CheckoutFormInitialize Request: ".$request->toJsonString()) : null;
+        $isSave === 'yes' ? $this->logger->info("CheckoutFormInitialize Request: ".$this->checkoutDataFactory->maskRequestForLog($request->toJsonString())) : null;
 
         // Payment Initialize Request Response
         $response = CheckoutFormInitialize::create($request, $options);
 
-        // Save iyzico Order Table
+        // Save iyzico Order Table; total_amount is the reference amount for settlement checks.
         $token = $response->getToken();
         $status = $response->getStatus();
-        $this->databaseManager->createOrUpdateOrder(
+        $saved = $this->databaseManager->createOrUpdateOrder(
             null,
             $orderId,
             $conversationId,
             $token,
-            $paidPrice,
+            $orderTotal,
             $status,
             null
         );
+
+        if ($status !== 'success') {
+            // iyzico's reason is for the merchant (log); the customer gets the generic message.
+            $this->logger->error(sprintf(
+                'create_payment: iyzico did not start the payment for order %s (conversationId %s, status %s): [%s] %s',
+                $orderId,
+                $conversationId,
+                is_scalar($status) ? (string) $status : 'none',
+                (string) $response->getErrorCode(),
+                preg_replace('/[\r\n]+/', ' ', (string) ($response->getErrorMessage() ?: 'no response'))
+            ));
+            $response->setErrorMessage(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ));
+        }
+
+        // Callback and webhooks match a payment only through this row; without it the form is withheld.
+        if (!$saved && $status !== 'failure' && is_scalar($token) && (string) $token !== '') {
+            $this->logger->error('create_payment: iyzico order row could not be saved for order '.$orderId.', payment form withheld');
+            $response->setStatus('failure');
+            $response->setErrorMessage(__(
+                "An unknown error occurred during the payment process. Please try again.",
+                "iyzico-woocommerce"
+            ));
+            $response->setCheckoutFormContent(null);
+            $response->setPaymentPageUrl(null);
+        }
 
         return $response;
     }
@@ -268,15 +407,17 @@ class CheckoutForm extends WC_Payment_Gateway
     {
         global $woocommerce;
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (isset($_GET['payment']) && $_GET['payment'] === 'failed') {
-            $error = $woocommerce->session->get('iyzico_error');
+            // Only the session's message is shown; ?msg= is attacker-controllable and ignored.
+            $error = $woocommerce->session ? $woocommerce->session->get('iyzico_error') : null;
 
-            if (is_null($error)) {
-                $error = isset($_GET['msg']) ? urldecode($_GET['msg']) : null;
+            if (!is_string($error) || $error === '') {
+                $error = __('Payment failed.', 'iyzico-woocommerce');
             }
 
-            if ($error) {
-                wc_add_notice($error, 'error');
+            wc_add_notice(esc_html($error), 'error');
+            if (WC()->session) {
                 WC()->session->__unset('iyzico_error');
             }
         }
@@ -284,48 +425,8 @@ class CheckoutForm extends WC_Payment_Gateway
 
     public function admin_options()
     {
-        ob_start();
+        // WooCommerce's own escaped settings markup, printed as core gateways do.
         parent::admin_options();
-        $parent_options = ob_get_contents();
-        ob_end_clean();
-
-        $allowed_html = [
-            'form' => ['method' => [], 'action' => [], 'id' => [], 'class' => [], 'enctype' => []],
-            'nav' => ['class' => []],
-            'a' => ['href' => [], 'class' => [], 'aria-label' => [], 'target' => [], 'rel' => []],
-            'h1' => ['class' => []],
-            'h2' => ['class' => []],
-            'h3' => ['class' => [], 'id' => []],
-            'table' => ['class' => []],
-            'tbody' => [],
-            'tr' => ['valign' => []],
-            'th' => ['scope' => [], 'class' => []],
-            'td' => ['class' => []],
-            'fieldset' => [],
-            'legend' => ['class' => []],
-            'label' => ['for' => [], 'class' => []],
-            'input' => [
-                'type' => [], 'name' => [], 'value' => [], 'class' => [], 'id' => [], 'placeholder' => [],
-                'style' => [], 'checked' => [], 'maxlength' => []
-            ],
-            'select' => ['name' => [], 'class' => [], 'id' => [], 'style' => []],
-            'option' => ['value' => [], 'selected' => []],
-            'p' => ['class' => [], 'style' => []],
-            'strong' => [],
-            'span' => ['class' => [], 'aria-label' => [], 'tabindex' => []],
-            'button' => ['name' => [], 'class' => [], 'type' => [], 'value' => [], 'disabled' => []],
-            'input' => [
-                'type' => [], 'name' => [], 'value' => [], 'id' => [], 'class' => [], 'style' => [], 'checked' => [],
-                'maxlength' => []
-            ],
-            'div' => ['class' => [], 'id' => [], 'style' => []],
-            'img' => ['src' => [], 'style' => []],
-            'link' => ['rel' => [], 'href' => [], 'type' => []],
-            'script' => ['src' => [], 'type' => []],
-            'style' => [],
-        ];
-
-        echo wp_kses($parent_options, $allowed_html);
         $this->adminSettings->getHtmlContent();
     }
 
@@ -333,7 +434,7 @@ class CheckoutForm extends WC_Payment_Gateway
     {
         wp_enqueue_style(
             'iyzico-loading-style',
-            plugin_dir_url(PLUGIN_BASEFILE).'assets/css/iyzico-loading.css',
+            plugin_dir_url(IYZICO_PLUGIN_BASEFILE).'assets/css/iyzico-loading.css',
             array(),
             IYZICO_PLUGIN_VERSION
         );

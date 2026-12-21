@@ -2,11 +2,13 @@
 
 namespace Iyzico\IyzipayWoocommerce\Admin;
 
+defined('ABSPATH') || exit;
+
 class SettingsPage
 {
     public function getHtmlContent()
     {
-        $logo_url = esc_url(PLUGIN_URL).'/assets/images/iyzico_logo.png';
+        $logo_url = esc_url(IYZICO_PLUGIN_URL).'/assets/images/iyzico_logo.png';
 
         $html = '<style>
             @media (max-width:768px){.iyziBrand{position:fixed;bottom:0;top:auto!important;right:0!important}}

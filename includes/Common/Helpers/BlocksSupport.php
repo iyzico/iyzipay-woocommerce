@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Helpers;
 
+defined('ABSPATH') || exit;
+
 use Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Iyzico\IyzipayWoocommerce\Checkout\BlocksCheckoutMethod;
@@ -50,7 +52,7 @@ class BlocksSupport
         if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
             FeaturesUtil::declare_compatibility(
                 'cart_checkout_blocks',
-                PLUGIN_BASEFILE,
+                IYZICO_PLUGIN_BASEFILE,
                 true
             );
         }

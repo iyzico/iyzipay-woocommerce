@@ -2,11 +2,18 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Helpers;
 
+defined('ABSPATH') || exit;
+
 class PriceHelper
 {
 
     public function priceParser($price)
     {
+        // A float cast to string follows the precision ini (19.989999999999998 at precision=17).
+        if (is_numeric($price)) {
+            $price = number_format((float) $price, 2, '.', '');
+        }
+
         if (strpos($price, ".") === false) {
             return $price.".0";
         }

@@ -2,22 +2,48 @@
 
 namespace Iyzico\IyzipayWoocommerce\Checkout;
 
+defined('ABSPATH') || exit;
+
 use Iyzico\IyzipayWoocommerce\Common\Abstracts\Config;
+use Iyzico\IyzipayWoocommerce\Common\Helpers\Logger;
+use Iyzico\IyzipayWoocommerce\Common\Helpers\WebhookHelper;
 
 class CheckoutSettings extends Config
 {
+    // H5: the only hosts that receive the credentials and whose answers can settle an order.
+    public const LIVE_API_HOST = 'https://api.iyzipay.com';
+    public const SANDBOX_API_HOST = 'https://sandbox-api.iyzipay.com';
+    public const API_HOSTS = [self::LIVE_API_HOST, self::SANDBOX_API_HOST];
+
     public $optionsTableKey = 'woocommerce_iyzico_settings';
     public $form_fields = [];
 
     public function __construct()
     {
-        $webhookUrl = get_site_url()."/wp-json/iyzico/v1/webhook/".get_option('iyzicoWebhookUrlKey');
+        // rest_url() follows home_url, the REST prefix and the permalink mode (?rest_route= on plain
+        // permalinks). With pretty permalinks it needs $wp_rewrite, which only exists after plugins_loaded.
+        $webhookRoute = 'iyzico/v1/webhook/'.WebhookHelper::getKey();
+        $webhookUrl = isset($GLOBALS['wp_rewrite']) && $GLOBALS['wp_rewrite'] instanceof \WP_Rewrite
+            ? rest_url($webhookRoute)
+            : home_url('/'.rest_get_url_prefix().'/'.$webhookRoute);
+        $webhookDescription = esc_html($webhookUrl);
+        $isAdministrator = is_admin() && current_user_can('manage_options');
+
+        if ($isAdministrator) {
+            $regenerateUrl = wp_nonce_url(
+                admin_url('admin-post.php?action=iyzico_regenerate_webhook_key'),
+                'iyzico_regenerate_webhook_key'
+            );
+            $webhookDescription .= '<br><a href="'.esc_url($regenerateUrl).'">'
+                .esc_html__('Regenerate webhook key', 'iyzico-woocommerce').'</a><br>'
+                .esc_html__('Warning: the current webhook URL stops working immediately. Update the webhook URL in your iyzico merchant panel right after regenerating.', 'iyzico-woocommerce');
+        }
 
         $this->form_fields = [
             'webhook_url' => [
                 'title' => __('Webhook URL', 'iyzico-woocommerce'),
                 'type' => 'title',
-                'description' => $webhookUrl,
+                'description' => $webhookDescription,
             ],
             'api_type' => [
                 'title' => __('Environment', 'iyzico-woocommerce'),
@@ -31,11 +57,15 @@ class CheckoutSettings extends Config
             ],
             'api_key' => [
                 'title' => __('API Key', 'iyzico-woocommerce'),
-                'type' => 'text'
+                'type' => 'text',
+                'custom_attributes' => ['autocomplete' => 'off']
             ],
             'secret_key' => [
                 'title' => __('Secret Key', 'iyzico-woocommerce'),
-                'type' => 'text'
+                'type' => 'password',
+                'description' => __('Leave blank to keep the saved secret key.', 'iyzico-woocommerce'),
+                // Stops browsers autofilling a login password, which would replace the secret on save.
+                'custom_attributes' => ['autocomplete' => 'new-password']
             ],
             'title' => [
                 'title' => __('Payment Value', 'iyzico-woocommerce'),
@@ -76,22 +106,19 @@ class CheckoutSettings extends Config
                 'type' => 'select',
                 'description' => __('Recommended, Default', 'iyzico-woocommerce'),
                 'default' => 'default',
+                // Only statuses that make sense for a paid order are offered.
                 'options' => [
                     'default' => __('Default', 'iyzico-woocommerce'),
-                    'pending' => __('Pending', 'iyzico-woocommerce'),
                     'processing' => __('Processing', 'iyzico-woocommerce'),
                     'on-hold' => __('On-Hold', 'iyzico-woocommerce'),
                     'completed' => __('Completed', 'iyzico-woocommerce'),
-                    'cancelled' => __('Cancelled', 'iyzico-woocommerce'),
-                    'refunded' => __('Refunded', 'iyzico-woocommerce'),
-                    'failed' => __('Failed', 'iyzico-woocommerce')
                 ]
             ],
             'overlay_script' => [
                 'title' => __('Buyer Protection - Logo', 'iyzico-woocommerce'),
                 'type' => 'select',
                 'required' => false,
-                'default' => 'left',
+                'default' => 'hide',
                 'options' => [
                     'bottomLeft' => __('Left', 'iyzico-woocommerce'),
                     'bottomRight' => __('Right', 'iyzico-woocommerce'),
@@ -124,15 +151,36 @@ class CheckoutSettings extends Config
             ],
             'request_log_enabled' => [
                 'title' => __('Request Log', 'iyzico-woocommerce'),
-                'label' => __('Enable request log',
-                        'iyzico-woocommerce')." (wp-content/plugins/iyzico-woocommerce/logs_files)",
+                'label' => __('Enable request log', 'iyzico-woocommerce'),
+                'description' => __('Logs are stored in a protected folder under wp-content/uploads.', 'iyzico-woocommerce'),
                 'type' => 'checkbox',
                 'default' => 'no',
-            ]
+            ],
+            'google_products_feed' => [
+                'title' => __('Product Feed', 'iyzico-woocommerce'),
+                'label' => __('Share my product feed with iyzico', 'iyzico-woocommerce'),
+                'type' => 'checkbox',
+                'default' => 'no',
+                'description' => __(
+                    'When enabled, a daily product XML feed (product names, descriptions, prices, stock and images) is published under wp-content/uploads/iyzico-google-products/ and, in live mode, your store URL and the feed URL are sent to iyzico. Disabling it stops the schedule and deletes the published feed.',
+                    'iyzico-woocommerce'
+                ),
+            ],
         ];
+
+        // Credentials and host are saved only for administrators (enforced in CheckoutForm validators).
+        if (is_admin() && !$isAdministrator) {
+            foreach (['api_type', 'api_key', 'secret_key'] as $key) {
+                $this->form_fields[$key]['disabled'] = true;
+                $this->form_fields[$key]['description'] = __('Only administrators can change this setting.', 'iyzico-woocommerce');
+            }
+        }
 
         $this->defaultSettings = [];
         foreach ($this->form_fields as $key => $field) {
+            if ($field['type'] === 'title') {
+                continue;
+            }
             $this->defaultSettings[$key] = $field['default'] ?? '';
         }
     }
@@ -140,5 +188,28 @@ class CheckoutSettings extends Config
     public function getFormFields()
     {
         return $this->form_fields;
+    }
+
+    public static function isApiHost($host): bool
+    {
+        return is_string($host) && in_array($host, self::API_HOSTS, true);
+    }
+
+    /**
+     * H5: every iyzico API call uses this host. A stored host that is not iyzico's (saved before
+     * the setting was validated) is never used: requests go to the sandbox instead, where live
+     * credentials fail, until an administrator saves the iyzico settings.
+     */
+    public function getApiBaseUrl(): string
+    {
+        $apiType = $this->findByKey('api_type');
+
+        if (self::isApiHost($apiType)) {
+            return $apiType;
+        }
+
+        (new Logger())->error('iyzico: the stored iyzico environment is not an iyzico API host; the sandbox is used until an administrator saves the iyzico settings.');
+
+        return self::SANDBOX_API_HOST;
     }
 }

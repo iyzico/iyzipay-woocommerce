@@ -60,6 +60,6 @@
             "install-path": "../iyzico/iyzipay-php"
         }
     ],
-    "dev": true,
+    "dev": false,
     "dev-package-names": []
 }

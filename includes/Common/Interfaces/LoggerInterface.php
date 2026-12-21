@@ -2,6 +2,8 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Interfaces;
 
+defined('ABSPATH') || exit;
+
 interface LoggerInterface
 {
     public function info(string $message);
