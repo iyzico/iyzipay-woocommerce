@@ -106,7 +106,8 @@ class Plugin
 
     public function loadTextDomain(): void
     {
-        load_plugin_textdomain('iyzico-woocommerce', false, IYZICO_PLUGIN_LANG_PATH);
+        // The plugin ships its own catalogs in i18n/languages; WordPress only looks in wp-content/languages by itself.
+        load_plugin_textdomain('iyzico-woocommerce', false, IYZICO_PLUGIN_LANG_PATH); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
     }
 
     private function loadDependencies(): void
@@ -297,8 +298,8 @@ class Plugin
             return false;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $columns = $wpdb->get_col("SHOW COLUMNS FROM {$table}");
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        $columns = $wpdb->get_col($wpdb->prepare('SHOW COLUMNS FROM %i', $table));
         $required = ['payment_id', 'order_id', 'total_amount', 'status', 'conversation_id', 'token', 'payment_status'];
 
         return !array_diff($required, (array) $columns);

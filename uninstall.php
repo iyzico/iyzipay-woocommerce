@@ -20,6 +20,23 @@ defined('WP_UNINSTALL_PLUGIN') || exit;
 
 $iyzicoRemoveAllData = defined('IYZICO_REMOVE_ALL_DATA') && true === IYZICO_REMOVE_ALL_DATA;
 
+/**
+ * WP_Filesystem for removing the plugin's (by then empty) folders; null when it needs credentials.
+ *
+ * @return WP_Filesystem_Base|null
+ */
+function iyzicoUninstallFilesystem()
+{
+    global $wp_filesystem;
+
+    if (empty($wp_filesystem)) {
+        require_once ABSPATH.'wp-admin/includes/file.php';
+        WP_Filesystem();
+    }
+
+    return empty($wp_filesystem) ? null : $wp_filesystem;
+}
+
 /*
  * Logs are written through WooCommerce's logger (sources "iyzico" and "iyzico-webhook") and expire
  * with WooCommerce's log retention. Folders written by older versions (uploads/iyzico-logs-<hash>/,
@@ -49,7 +66,10 @@ $iyzicoDeleteTree = function ($dir) use (&$iyzicoDeleteTree) {
         }
     }
 
-    @rmdir($dir); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+    $iyzicoFilesystem = iyzicoUninstallFilesystem();
+    if ($iyzicoFilesystem) {
+        $iyzicoFilesystem->rmdir($dir);
+    }
 };
 
 // Cleans the current site: $wpdb->prefix, $wpdb->options, cron and wp_upload_dir() follow switch_to_blog().
@@ -72,6 +92,7 @@ $iyzicoUninstallSite = function () use ($iyzicoRemoveAllData, $iyzicoDeleteTree)
         'iyzico_google_products_last_sent',
         'iyzico_google_products_next_send_time',
         'iyzico_google_products_retry_data',
+        'iyzico_google_products_registered',
         'iyzico_google_products_feed_state',
         'iyzico_db_update_lock', // schema migration lock (not covered by the iyzico_lock_ cleanup below)
         'iyzico_legacy_logs_deleted',
@@ -94,7 +115,10 @@ $iyzicoUninstallSite = function () use ($iyzicoRemoveAllData, $iyzicoDeleteTree)
                 wp_delete_file($file);
             }
         }
-        @rmdir($feedDir); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+        $iyzicoFilesystem = iyzicoUninstallFilesystem();
+        if ($iyzicoFilesystem) {
+            $iyzicoFilesystem->rmdir($feedDir);
+        }
     }
 
     foreach ((array) glob(trailingslashit($uploadDir['basedir']).'iyzico-logs-*') as $logDir) {
@@ -172,7 +196,7 @@ if (is_multisite()) {
                 continue;
             }
 
-            $wpdb->query("DROP TABLE IF EXISTS `{$iyzicoTable}`"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $iyzicoTable));
         }
         // phpcs:enable
     }

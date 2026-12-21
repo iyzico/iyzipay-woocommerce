@@ -2,21 +2,21 @@
 # This file is distributed under the LGPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iyzico WooCommerce 3.6.2\n"
+"Project-Id-Version: iyzico for WooCommerce 3.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T06:49:06+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:04:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: iyzico-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: woocommerce-gateway-iyzico.php
-msgid "iyzico WooCommerce"
+msgid "iyzico for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -256,12 +256,17 @@ msgstr ""
 msgid "Share my product feed with iyzico"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:164
-msgid "When enabled, a daily product XML feed (product names, descriptions, prices, stock and images) is published under wp-content/uploads/iyzico-google-products/ and, in live mode, your store URL and the feed URL are sent to iyzico. Disabling it stops the schedule and deletes the published feed."
+#: includes/Checkout/CheckoutSettings.php:172
+msgid "Only administrators can change this setting."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:175
-msgid "Only administrators can change this setting."
+#: includes/Checkout/CheckoutSettings.php:206
+msgid "When enabled, a daily product XML feed (product names, descriptions, prices, stock and images) is published under wp-content/uploads/iyzico-google-products/. Enter its URL in the iyzico merchant panel under Settings > Company Settings > Upload Your Products with XML. Disabling it stops the schedule and deletes the published feed."
+msgstr ""
+
+#. translators: %s: product feed URL
+#: includes/Checkout/CheckoutSettings.php:214
+msgid "Feed URL: %s"
 msgstr ""
 
 #: includes/Common/Abstracts/Config.php:64
@@ -484,15 +489,15 @@ msgstr ""
 msgid "Your iyzico webhook URL uses a short key from an older plugin version. Regenerate it in the iyzico settings and enter the new webhook URL in the iyzico merchant panel."
 msgstr ""
 
-#: includes/Core/Plugin.php:375
+#: includes/Core/Plugin.php:376
 msgid "Settings"
 msgstr ""
 
-#: includes/Core/Plugin.php:380
+#: includes/Core/Plugin.php:381
 msgid "Docs"
 msgstr ""
 
-#: includes/Core/Plugin.php:385
+#: includes/Core/Plugin.php:386
 msgid "Support"
 msgstr ""
 
@@ -501,6 +506,6 @@ msgid "Enable Pay with iyzico"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version
-#: woocommerce-gateway-iyzico.php:68
+#: woocommerce-gateway-iyzico.php:67
 msgid "iyzico WooCommerce requires PHP %1$s or newer and is inactive on this site (PHP %2$s). Payments are not being processed."
 msgstr ""

@@ -161,10 +161,7 @@ class CheckoutSettings extends Config
                 'label' => __('Share my product feed with iyzico', 'iyzico-woocommerce'),
                 'type' => 'checkbox',
                 'default' => 'no',
-                'description' => __(
-                    'When enabled, a daily product XML feed (product names, descriptions, prices, stock and images) is published under wp-content/uploads/iyzico-google-products/ and, in live mode, your store URL and the feed URL are sent to iyzico. Disabling it stops the schedule and deletes the published feed.',
-                    'iyzico-woocommerce'
-                ),
+                'description' => self::productFeedDescription(),
             ],
         ];
 
@@ -200,6 +197,26 @@ class CheckoutSettings extends Config
      * the setting was validated) is never used: requests go to the sandbox instead, where live
      * credentials fail, until an administrator saves the iyzico settings.
      */
+    /**
+     * The plugin does not send the feed anywhere by default: the merchant enters its URL in the
+     * iyzico merchant panel, so the URL is shown here once the feed has been generated.
+     */
+    private static function productFeedDescription(): string
+    {
+        $description = __(
+            'When enabled, a daily product XML feed (product names, descriptions, prices, stock and images) is published under wp-content/uploads/iyzico-google-products/. Enter its URL in the iyzico merchant panel under Settings > Company Settings > Upload Your Products with XML. Disabling it stops the schedule and deletes the published feed.',
+            'iyzico-woocommerce'
+        );
+
+        $xmlUrl = (string) get_option('iyzico_google_products_xml_url', '');
+        if ($xmlUrl !== '') {
+            /* translators: %s: product feed URL */
+            $description .= ' '.sprintf(__('Feed URL: %s', 'iyzico-woocommerce'), esc_url($xmlUrl));
+        }
+
+        return $description;
+    }
+
     public function getApiBaseUrl(): string
     {
         $apiType = $this->findByKey('api_type');

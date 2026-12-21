@@ -16,7 +16,6 @@ Thumbs.db export-ignore
 /tests export-ignore
 /dist export-ignore
 /node_modules export-ignore
-/composer.json export-ignore
 /composer.lock export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore

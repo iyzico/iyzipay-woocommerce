@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: iyzico WooCommerce 3.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-21T06:49:06+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:04:46+00:00\n"
 "PO-Revision-Date: 2026-10-26 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: English (United States)\n"
@@ -17,7 +17,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: woocommerce-gateway-iyzico.php
-msgid "iyzico WooCommerce"
+msgid "iyzico for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -257,16 +257,22 @@ msgstr ""
 msgid "Share my product feed with iyzico"
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:164
+#: includes/Checkout/CheckoutSettings.php:172
+msgid "Only administrators can change this setting."
+msgstr ""
+
+#: includes/Checkout/CheckoutSettings.php:206
 msgid ""
 "When enabled, a daily product XML feed (product names, descriptions, prices, "
 "stock and images) is published under wp-content/uploads/iyzico-google-"
-"products/ and, in live mode, your store URL and the feed URL are sent to "
-"iyzico. Disabling it stops the schedule and deletes the published feed."
+"products/. Enter its URL in the iyzico merchant panel under Settings > "
+"Company Settings > Upload Your Products with XML. Disabling it stops the "
+"schedule and deletes the published feed."
 msgstr ""
 
-#: includes/Checkout/CheckoutSettings.php:175
-msgid "Only administrators can change this setting."
+#. translators: %s: product feed URL
+#: includes/Checkout/CheckoutSettings.php:214
+msgid "Feed URL: %s"
 msgstr ""
 
 #: includes/Common/Abstracts/Config.php:64
@@ -555,15 +561,15 @@ msgid ""
 "iyzico merchant panel."
 msgstr ""
 
-#: includes/Core/Plugin.php:375
+#: includes/Core/Plugin.php:376
 msgid "Settings"
 msgstr ""
 
-#: includes/Core/Plugin.php:380
+#: includes/Core/Plugin.php:381
 msgid "Docs"
 msgstr ""
 
-#: includes/Core/Plugin.php:385
+#: includes/Core/Plugin.php:386
 msgid "Support"
 msgstr "Support"
 
@@ -572,7 +578,7 @@ msgid "Enable Pay with iyzico"
 msgstr "Enable Pay with iyzico"
 
 #. translators: 1: required PHP version, 2: current PHP version
-#: woocommerce-gateway-iyzico.php:68
+#: woocommerce-gateway-iyzico.php:67
 msgid ""
 "iyzico WooCommerce requires PHP %1$s or newer and is inactive on this site "
 "(PHP %2$s). Payments are not being processed."

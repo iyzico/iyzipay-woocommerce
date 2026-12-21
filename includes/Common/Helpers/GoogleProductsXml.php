@@ -22,10 +22,14 @@ class GoogleProductsXml
     private const LOCK_NAME = 'iyzico_lock_google_products_feed';
     private const LOCK_TTL = 300;
 
+    // Feed registration through the merchant's own iyzico API account (off unless the flag is on).
+    private const FEED_SETTINGS_PATH = '/v1/shoplist/feed-settings/merchant/integration';
+    private const FEED_INTERVAL_MS = 86400000; // iyzico fetches the feed daily, the same as our cron
+    private const REGISTERED_OPTION = 'iyzico_google_products_registered';
+
     private static $budgetStartedAt = null;
 
     private $siteUrl;
-    private $remotePostUrl;
     private $logger;
     private $lockToken = '';
     protected $checkoutSettings;
@@ -35,16 +39,18 @@ class GoogleProductsXml
         $this->siteUrl = get_site_url();
         $this->logger = new Logger();
         $this->checkoutSettings = new CheckoutSettings();
+    }
 
-        // Store URL + feed URL are only sent in live mode, and only after explicit opt-in (see isEnabled()).
-        // Only the live iyzico host counts as live mode: an unknown stored host sends nothing (H5).
-        $this->remotePostUrl = '';
-        if ($this->checkoutSettings->findByKey('api_type') === CheckoutSettings::LIVE_API_HOST) {
-            $this->remotePostUrl = (string) apply_filters(
-                'iyzico_google_products_remote_url',
-                'https://xml.iyzitest.com/save'
-            );
-        }
+    /**
+     * Flag for registering the feed URL with iyzico automatically. Off by default: the merchant
+     * then enters the feed URL in the iyzico merchant panel themselves and the plugin sends nothing.
+     * Turn on with define('IYZICO_FEED_AUTO_REGISTER', true) or the iyzico_feed_auto_register filter.
+     */
+    public static function isAutoRegisterEnabled(): bool
+    {
+        $enabled = defined('IYZICO_FEED_AUTO_REGISTER') && true === IYZICO_FEED_AUTO_REGISTER;
+
+        return (bool) apply_filters('iyzico_feed_auto_register', $enabled);
     }
 
     /**
@@ -123,6 +129,7 @@ class GoogleProductsXml
         delete_option('iyzico_google_products_last_sent');
         delete_option('iyzico_google_products_next_send_time');
         delete_option('iyzico_google_products_retry_data');
+        delete_option(self::REGISTERED_OPTION);
         delete_option(self::STATE_OPTION);
     }
 
@@ -204,14 +211,15 @@ class GoogleProductsXml
             }
 
             $this->write($handle, '    </channel>' . "\n" . '</rss>');
-            fclose($handle);
+            fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed write, WP_Filesystem has no stream API
             $handle = false;
 
             delete_option(self::STATE_OPTION);
             // A continuation left pending now would only start another full pass.
             wp_clear_scheduled_hook(self::ACTIVATION_HOOK);
 
-            if (!rename($tmpFile, self::feedPath())) {
+            // Atomic swap, so iyzico never fetches a half-written feed.
+            if (!rename($tmpFile, self::feedPath())) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
                 $this->logger->error('Iyzico Google XML: Failed to move XML file to '.self::feedPath());
                 wp_delete_file($tmpFile);
 
@@ -219,7 +227,7 @@ class GoogleProductsXml
             }
         } finally {
             if ($handle !== false) {
-                fclose($handle);
+                fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
             }
             $this->releaseLock();
         }
@@ -232,10 +240,8 @@ class GoogleProductsXml
         }
         update_option('iyzico_google_products_xml_last_update', current_time('timestamp'), false);
 
-        $next_send_time = get_option('iyzico_google_products_next_send_time', 0);
-
-        if (!empty($this->remotePostUrl) && ($next_send_time == 0 || time() >= (int) $next_send_time)) {
-            $this->sendToRemoteServer();
+        if (self::isAutoRegisterEnabled()) {
+            $this->registerFeedWithIyzico();
         }
 
         return true;
@@ -393,7 +399,7 @@ class GoogleProductsXml
 
         // Drop anything written after the last committed batch (e.g. by a run that died mid-batch).
         if (!ftruncate($handle, $bytes) || fseek($handle, 0, SEEK_END) !== 0) {
-            fclose($handle);
+            fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
             return false;
         }
@@ -748,93 +754,77 @@ class GoogleProductsXml
     /**
      * Send XML URL to remote server
      */
-    private function sendToRemoteServer()
+    /**
+     * Registers the feed URL with iyzico (POST /v1/shoplist/feed-settings/merchant/integration on the
+     * configured iyzico API host, signed with the merchant's API keys). Only the feed URL and the
+     * fetch interval are sent, and only when they changed since the last successful call; a failed
+     * call is retried on the next daily run.
+     */
+    private function registerFeedWithIyzico(): void
     {
-        if (empty($this->remotePostUrl)) {
-            $this->logger->error('Iyzico Google XML: Remote post URL is empty, cannot send');
-            return;
-        }
-        
-        $xml_url = get_option('iyzico_google_products_xml_url', '');
-        if (empty($xml_url)) {
-            $this->logger->error('Iyzico Google XML: XML URL is empty, cannot send');
-            return;
-        }
-    
-        $retry_data = get_option('iyzico_google_products_retry_data', array());
-        $retry_count = isset($retry_data['count']) ? (int)$retry_data['count'] : 0;
-        $last_try_time = isset($retry_data['last_try']) ? (int)$retry_data['last_try'] : 0;
-        $max_retries = 3;
-        $retry_interval = 15 * 60; // 15 dakika
+        $xmlUrl = (string) get_option('iyzico_google_products_xml_url', '');
+        $apiKey = (string) $this->checkoutSettings->findByKey('api_key');
+        $secretKey = (string) $this->checkoutSettings->findByKey('secret_key');
 
-        $last_sent = get_option('iyzico_google_products_last_sent', null);
-        $is_first_setup = empty($last_sent);
-        
-        if (!$is_first_setup && $retry_count >= $max_retries && (time() - $last_try_time) < $retry_interval) {
-            $this->logger->error('Iyzico Google XML: Max retry reached, will not try again until next XML generation.');
+        if ($xmlUrl === '' || $apiKey === '' || $secretKey === '') {
             return;
         }
 
-        if (!$is_first_setup && $retry_count > 0 && (time() - $last_try_time) < $retry_interval) {
+        $baseUrl = $this->checkoutSettings->getApiBaseUrl();
+        $fingerprint = md5($baseUrl.'|'.$apiKey.'|'.$xmlUrl.'|'.self::FEED_INTERVAL_MS);
+        if (get_option(self::REGISTERED_OPTION) === $fingerprint) {
             return;
         }
 
-        $previous_update_timestamp = get_option('iyzico_google_products_last_sent', null);
-        $previous_update = null;
-        if (!empty($previous_update_timestamp) && is_numeric($previous_update_timestamp)) {
-            $previous_update = (int)$previous_update_timestamp;
+        $body = (string) wp_json_encode([
+            'xmlUrl' => $xmlUrl,
+            'timeInterval' => self::FEED_INTERVAL_MS,
+        ], JSON_UNESCAPED_SLASHES);
+
+        $response = wp_remote_post($baseUrl.self::FEED_SETTINGS_PATH, [
+            'timeout' => 20,
+            'headers' => array_merge(
+                ['Accept' => 'application/json', 'Content-Type' => 'application/json'],
+                self::authorizationHeaders(self::FEED_SETTINGS_PATH, $body, $apiKey, $secretKey)
+            ),
+            'body' => $body,
+        ]);
+
+        if (is_wp_error($response)) {
+            $this->logger->error('Iyzico Google XML: feed registration failed: '.$response->get_error_message());
+
+            return;
         }
 
-        $last_update = time();
-        $xml_last_update_timestamp = get_option('iyzico_google_products_xml_last_update', null);
-        $xml_last_update = null;
-        if (!empty($xml_last_update_timestamp) && is_numeric($xml_last_update_timestamp)) {
-            $xml_last_update = (int)$xml_last_update_timestamp;
+        $code = (int) wp_remote_retrieve_response_code($response);
+        $result = json_decode((string) wp_remote_retrieve_body($response), true);
+        $status = is_array($result) ? strtolower((string) ($result['status'] ?? '')) : '';
+
+        if ($code >= 200 && $code < 300 && $status !== 'failure') {
+            update_option(self::REGISTERED_OPTION, $fingerprint, false);
+
+            return;
         }
 
-        $data = array(
-            'site_url' => !empty($this->siteUrl) ? $this->siteUrl : '',
-            'xml_url' => $xml_url,
-            'last_update' => $last_update,
-            'previous_update' => $previous_update,
-            'xml_last_update' => $xml_last_update
-        );
-        
-        $args = array(
-            'body' => wp_json_encode($data),
-            'timeout' => 30,
-            'headers' => array(
-                'Content-Type' => 'application/json'
-            )
-        );
-        
-        $response = wp_remote_post($this->remotePostUrl, $args);
-        
-        if (!is_wp_error($response)) {
-            $code = wp_remote_retrieve_response_code($response);
-            $body = wp_remote_retrieve_body($response);
-            
-            if ($code !== 200) {
-                $retry_count++;
-                update_option('iyzico_google_products_retry_data', array(
-                    'count' => $retry_count,
-                    'last_try' => time()
-                ), false);
-            } else {
-                update_option('iyzico_google_products_last_sent', current_time('timestamp'), false);
-                delete_option('iyzico_google_products_retry_data');
-                $days = 2 + wp_rand(0, 5);
-                $next_send_time = time() + ($days * 24 * 60 * 60);
-                update_option('iyzico_google_products_next_send_time', $next_send_time, false);
-            }
-        } else {
-            $this->logger->error('Iyzico Google XML: wp_remote_post error: ' . $response->get_error_message());
-            $retry_count++;
-            update_option('iyzico_google_products_retry_data', array(
-                'count' => $retry_count,
-                'last_try' => time()
-            ), false);
-        }
+        $error = is_array($result) ? (string) ($result['errorMessage'] ?? $result['message'] ?? '') : '';
+        $this->logger->error(sprintf('Iyzico Google XML: feed registration rejected (HTTP %d) %s', $code, $error));
+    }
+
+    /**
+     * IYZWSv2 header, as the iyzipay SDK builds it: HMAC-SHA256 over random key + path + JSON body.
+     *
+     * @return array<string, string>
+     */
+    private static function authorizationHeaders(string $path, string $body, string $apiKey, string $secretKey): array
+    {
+        $randomKey = wp_generate_password(16, false);
+        $signature = bin2hex(hash_hmac('sha256', $randomKey.$path.$body, $secretKey, true));
+
+        return [
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- iyzico's auth format
+            'Authorization' => 'IYZWSv2 '.base64_encode('apiKey:'.$apiKey.'&randomKey:'.$randomKey.'&signature:'.$signature),
+            'x-iyzi-rnd' => $randomKey,
+        ];
     }
 
     /**

@@ -145,7 +145,8 @@ LEAKED="$(cd "$STAGE" && find . \( -name samples -o -name .github -o -name .git 
     -o -name tests -o -name '*.zip' \) -print)"
 [ -z "$LEAKED" ] || die "excluded paths leaked into build:
 $LEAKED"
-[ ! -e "$STAGE/composer.json" ] || die "composer.json leaked into build"
+# WordPress.org asks for composer.json whenever vendor/ ships (Plugin Check: missing_composer_json_file).
+[ -e "$STAGE/composer.json" ] || die "composer.json missing from build"
 
 # The header checks above miss a string added to the code but not to the catalogs, which ships
 # untranslated (L16): every msgid in the shipped code must be in the .pot and in every .po,

@@ -70,13 +70,15 @@ Logs are written through the WooCommerce logger and can be viewed under WooComme
 
 = What is the product feed setting? =
 
-The product feed is disabled by default. See the Privacy section below.
+The product feed is disabled by default. When enabled, enter the feed URL shown in the settings into the iyzico merchant panel. See the Privacy section below.
 
 == Privacy ==
 
 This plugin sends order, buyer and basket data to iyzico (https://www.iyzico.com) to process payments, and loads the iyzico Buyer Protection script from cdn.iyzipay.com when the Buyer Protection logo is enabled.
 
-If you enable the optional "Product Feed" setting, a daily XML feed of your published products (names, descriptions, prices, stock status and images) is published under `wp-content/uploads/iyzico-google-products/`, and in live mode your store URL and the feed URL are sent to iyzico. Disabling the setting stops the schedule and deletes the published feed.
+If you enable the optional "Product Feed" setting, a daily XML feed of your published products (names, descriptions, prices, stock status and images) is published under `wp-content/uploads/iyzico-google-products/`. The plugin does not send the feed URL anywhere: you enter it yourself in the iyzico merchant panel (Settings > Company Settings), and iyzico then fetches the feed from your site. Disabling the setting stops the schedule and deletes the published feed.
+
+Developers can let the plugin register the feed URL automatically by adding `define('IYZICO_FEED_AUTO_REGISTER', true);` to wp-config.php (or returning true from the `iyzico_feed_auto_register` filter). The plugin then sends only the feed URL and the fetch interval to the iyzico API host selected in the settings (api.iyzipay.com or sandbox-api.iyzipay.com), signed with your iyzico API keys. iyzico privacy policy: https://www.iyzico.com/en/privacy-policy
 
 == Changelog ==
 
@@ -84,6 +86,7 @@ If you enable the optional "Product Feed" setting, a daily XML feed of your publ
   * Security : Logs are no longer written to files inside the plugin or uploads folders. All logging goes through the WooCommerce logger (WooCommerce > Status > Logs), which keeps them in a protected location and applies its retention setting. Fixes log files being downloadable on servers that ignore .htaccess (e.g. Nginx).
   * Security : The old log_files/ folder and the uploads/iyzico-logs-* folder are deleted on update and on uninstall; their content is not copied.
   * Security : Buyer names, e-mail addresses, phone numbers, identity numbers, addresses and IP addresses are masked in every log line, including refund and webhook logs.
+  * Privacy : The product feed URL and store URL are no longer sent to an external server. The merchant enters the feed URL in the iyzico merchant panel (it is shown in the settings); automatic registration through the iyzico API is available behind the IYZICO_FEED_AUTO_REGISTER flag, off by default.
   * Change : Tested up to WordPress 7.2.
 
 = 3.6.1 =

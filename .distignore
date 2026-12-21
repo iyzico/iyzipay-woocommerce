@@ -20,7 +20,6 @@ Thumbs.db
 /.dev
 /dist
 /node_modules
-/composer.json
 /composer.lock
 /package.json
 /package-lock.json

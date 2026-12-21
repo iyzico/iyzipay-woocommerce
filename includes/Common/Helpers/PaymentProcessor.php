@@ -537,7 +537,7 @@ class PaymentProcessor
             $paymentPageUrl = $order->get_checkout_payment_url();
         }
 
-        wp_redirect(add_query_arg(['payment' => 'failed'], $paymentPageUrl));
+        wp_safe_redirect(add_query_arg(['payment' => 'failed'], $paymentPageUrl));
         exit;
     }
 
@@ -1679,7 +1679,7 @@ class PaymentProcessor
             set_transient(self::UNCONFIRMED_TRANSIENT.$order->get_id(), 1, HOUR_IN_SECONDS);
         }
 
-        wp_redirect($order->get_checkout_order_received_url());
+        wp_safe_redirect($order->get_checkout_order_received_url());
         exit;
     }
 

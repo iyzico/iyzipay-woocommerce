@@ -9,7 +9,7 @@
  * @license LGPL-3.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name: iyzico WooCommerce
+ * Plugin Name: iyzico for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/iyzico-woocommerce
  * Description: iyzico Payment Gateway for WooCommerce.
  * Version: 3.6.2
@@ -25,7 +25,6 @@
  * Update URI: https://wordpress.org/plugins/iyzico-woocommerce
  * Requires Plugins: woocommerce
  *
- * Tested up to: 7.2
  * WC tested up to: 11.2
  */
 
@@ -59,7 +58,7 @@ if (PHP_VERSION_ID < 80200) {
         }
 
         // Plugin::loadTextDomain() never runs here; without this, WordPress before 6.7 does not look in the bundled catalogs.
-        load_plugin_textdomain('iyzico-woocommerce', false, IYZICO_PLUGIN_LANG_PATH);
+        load_plugin_textdomain('iyzico-woocommerce', false, IYZICO_PLUGIN_LANG_PATH); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled catalogs in i18n/languages
 
         printf(
             '<div class="notice notice-error"><p>%s</p></div>',

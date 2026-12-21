@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: iyzico WooCommerce 3.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-21T06:49:06+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:04:46+00:00\n"
 "PO-Revision-Date: 2026-10-26 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: Türkçe\n"
@@ -15,8 +15,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: woocommerce-gateway-iyzico.php
-msgid "iyzico WooCommerce"
-msgstr "iyzico WooCommerce"
+msgid "iyzico for WooCommerce"
+msgstr "WooCommerce için iyzico"
 
 #. Plugin URI of the plugin
 #: woocommerce-gateway-iyzico.php
@@ -258,22 +258,28 @@ msgstr "Ürün Feed'i"
 msgid "Share my product feed with iyzico"
 msgstr "Ürün feed'imi iyzico ile paylaş"
 
-#: includes/Checkout/CheckoutSettings.php:164
+#: includes/Checkout/CheckoutSettings.php:172
+msgid "Only administrators can change this setting."
+msgstr "Bu ayarı yalnızca yöneticiler değiştirebilir."
+
+#: includes/Checkout/CheckoutSettings.php:206
 msgid ""
 "When enabled, a daily product XML feed (product names, descriptions, prices, "
 "stock and images) is published under wp-content/uploads/iyzico-google-"
-"products/ and, in live mode, your store URL and the feed URL are sent to "
-"iyzico. Disabling it stops the schedule and deletes the published feed."
+"products/. Enter its URL in the iyzico merchant panel under Settings > "
+"Company Settings > Upload Your Products with XML. Disabling it stops the "
+"schedule and deletes the published feed."
 msgstr ""
 "Etkinleştirildiğinde, ürünlerinizin günlük XML feed'i (ürün adları, "
 "açıklamalar, fiyatlar, stok ve görseller) wp-content/uploads/iyzico-google-"
-"products/ altında yayınlanır ve canlı modda mağaza adresiniz ile feed adresi "
-"iyzico'ya gönderilir. Devre dışı bırakıldığında zamanlama durdurulur ve "
-"yayınlanan feed silinir."
+"products/ altında yayınlanır. Feed adresini iyzico işyeri panelinde Ayarlar "
+"> Firma Ayarları > Ürünlerinizi XML ile Yükleyin bölümüne girin. Devre dışı "
+"bırakıldığında zamanlama durdurulur ve yayınlanan feed silinir."
 
-#: includes/Checkout/CheckoutSettings.php:175
-msgid "Only administrators can change this setting."
-msgstr "Bu ayarı yalnızca yöneticiler değiştirebilir."
+#. translators: %s: product feed URL
+#: includes/Checkout/CheckoutSettings.php:214
+msgid "Feed URL: %s"
+msgstr "Feed adresi: %s"
 
 #: includes/Common/Abstracts/Config.php:64
 #: includes/Common/Abstracts/Config.php:65 includes/Pwi/Pwi.php:75
@@ -620,15 +626,15 @@ msgstr ""
 "kullanıyor. Anahtarı iyzico ayarlarından yeniden oluşturun ve yeni webhook "
 "URL'sini iyzico üye işyeri paneline girin."
 
-#: includes/Core/Plugin.php:375
+#: includes/Core/Plugin.php:376
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: includes/Core/Plugin.php:380
+#: includes/Core/Plugin.php:381
 msgid "Docs"
 msgstr "Dokümanlar"
 
-#: includes/Core/Plugin.php:385
+#: includes/Core/Plugin.php:386
 msgid "Support"
 msgstr "Destek"
 
@@ -637,7 +643,7 @@ msgid "Enable Pay with iyzico"
 msgstr "iyzico ile öde aktifleştir"
 
 #. translators: 1: required PHP version, 2: current PHP version
-#: woocommerce-gateway-iyzico.php:68
+#: woocommerce-gateway-iyzico.php:67
 msgid ""
 "iyzico WooCommerce requires PHP %1$s or newer and is inactive on this site "
 "(PHP %2$s). Payments are not being processed."

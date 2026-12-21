@@ -117,18 +117,18 @@ class DatabaseManager
             $success = true;
 
             if (!self::getColumn($table_name, 'conversation_id')) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $success = $wpdb->query("ALTER TABLE {$table_name} ADD conversation_id VARCHAR(50) NULL AFTER status") !== false && $success;
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+                $success = $wpdb->query($wpdb->prepare('ALTER TABLE %i ADD conversation_id VARCHAR(50) NULL AFTER status', $table_name)) !== false && $success;
             }
 
             if (!self::getColumn($table_name, 'token')) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $success = $wpdb->query("ALTER TABLE {$table_name} ADD token VARCHAR(100) NULL AFTER conversation_id") !== false && $success;
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+                $success = $wpdb->query($wpdb->prepare('ALTER TABLE %i ADD token VARCHAR(100) NULL AFTER conversation_id', $table_name)) !== false && $success;
             }
 
             if (!self::getColumn($table_name, 'payment_status')) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $success = $wpdb->query("ALTER TABLE {$table_name} ADD payment_status VARCHAR(50) NULL AFTER token") !== false && $success;
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+                $success = $wpdb->query($wpdb->prepare('ALTER TABLE %i ADD payment_status VARCHAR(50) NULL AFTER token', $table_name)) !== false && $success;
             }
 
             foreach (self::MODIFIED_COLUMNS as $column => $type) {
@@ -145,7 +145,7 @@ class DatabaseManager
                 }
 
                 // $type is a column type from the MODIFIED_COLUMNS constant, never user input.
-                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
                 $success = $wpdb->query($wpdb->prepare('ALTER TABLE %i MODIFY %i '.strtoupper($type).' NULL', $table_name, $column)) !== false && $success;
                 // phpcs:enable
             }
@@ -181,8 +181,8 @@ class DatabaseManager
     {
         global $wpdb;
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $row = $wpdb->get_row($wpdb->prepare("SHOW COLUMNS FROM {$tableName} LIKE %s", $wpdb->esc_like($column)));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        $row = $wpdb->get_row($wpdb->prepare('SHOW COLUMNS FROM %i LIKE %s', $tableName, $wpdb->esc_like($column)));
 
         return is_object($row) ? $row : null;
     }
@@ -368,7 +368,7 @@ class DatabaseManager
         $values[] = $rowId;
 
         // $assignments holds only fixed placeholder fragments; every column name and value is bound.
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter
         $result = self::$wpdb->query(self::$wpdb->prepare(
             'UPDATE %i SET '.implode(', ', $assignments).' WHERE iyzico_order_id = %d',
             $values
@@ -405,16 +405,14 @@ class DatabaseManager
         self::ensureInitialized();
         $tableName = self::$wpdb->prefix.'iyzico_order';
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $sql = self::$wpdb->prepare("
+        $wpdb = self::$wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $wpdb->get_row($wpdb->prepare("
 			SELECT *
 			FROM %i
 			WHERE order_id = %d
 			ORDER BY iyzico_order_id DESC LIMIT 1;
-		", $tableName, $orderId);
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
-        return self::$wpdb->get_row($sql, ARRAY_A);
+		", $tableName, $orderId), ARRAY_A);
     }
 
     /**
@@ -460,32 +458,28 @@ class DatabaseManager
         $tableName = self::$wpdb->prefix.'iyzico_order';
 
         if ($paymentId !== '') {
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $sql = self::$wpdb->prepare("
+            $wpdb = self::$wpdb;
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $row = $wpdb->get_row($wpdb->prepare("
                 SELECT *
                 FROM %i
                 WHERE order_id = %d AND payment_id = %s
                 ORDER BY iyzico_order_id DESC LIMIT 1;
-            ", $tableName, $orderId, $paymentId);
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
-            $row = self::$wpdb->get_row($sql, ARRAY_A);
+            ", $tableName, $orderId, $paymentId), ARRAY_A);
 
             if (is_array($row)) {
                 return $row;
             }
         }
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $sql = self::$wpdb->prepare("
+        $wpdb = self::$wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        $row = $wpdb->get_row($wpdb->prepare("
             SELECT *
             FROM %i
             WHERE order_id = %d AND payment_id IS NOT NULL AND payment_id <> ''
             ORDER BY iyzico_order_id DESC LIMIT 1;
-        ", $tableName, $orderId);
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
-        $row = self::$wpdb->get_row($sql, ARRAY_A);
+        ", $tableName, $orderId), ARRAY_A);
 
         return is_array($row) ? $row : null;
     }
@@ -499,16 +493,14 @@ class DatabaseManager
             return null;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $sql = self::$wpdb->prepare("
+        $wpdb = self::$wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        $row = $wpdb->get_row($wpdb->prepare("
 			SELECT *
 			FROM %i
 			WHERE token = %s
 			ORDER BY iyzico_order_id DESC LIMIT 1;
-		", $tableName, $token);
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
-        $row = self::$wpdb->get_row($sql, ARRAY_A);
+		", $tableName, $token), ARRAY_A);
 
         // The table's collation compares case- and accent-insensitively and ignores trailing spaces:
         // only the exact token iyzico issued matches, so a variant of a known token is unknown.
@@ -592,8 +584,9 @@ class DatabaseManager
             return;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $maxRowId = self::$wpdb->get_var("SELECT COALESCE(MAX(iyzico_order_id), 0) FROM {$tableName}");
+        $wpdb = self::$wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+        $maxRowId = $wpdb->get_var($wpdb->prepare('SELECT COALESCE(MAX(iyzico_order_id), 0) FROM %i', $tableName));
 
         // null: the table is missing or the query failed, so nothing is known about it.
         if ($maxRowId === null || !is_numeric($maxRowId) || (int) $maxRowId >= $ceiling) {
