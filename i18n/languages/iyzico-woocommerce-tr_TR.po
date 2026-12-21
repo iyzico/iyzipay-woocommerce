@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: iyzico WooCommerce 3.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-21T10:29:55+00:00\n"
+"POT-Creation-Date: 2026-12-21T10:35:13+00:00\n"
 "PO-Revision-Date: 2026-10-26 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: Türkçe\n"
@@ -37,6 +37,101 @@ msgstr ""
 #: woocommerce-gateway-iyzico.php
 msgid "https://iyzico.com"
 msgstr ""
+
+#: includes/Admin/OnboardingScreen.php:39
+#: includes/Admin/OnboardingScreen.php:40
+msgid "iyzico Onboarding"
+msgstr "iyzico Kurulum"
+
+#: includes/Admin/OnboardingScreen.php:88
+#: includes/Admin/OnboardingScreen.php:186
+msgid "You do not have permission to perform this action."
+msgstr "Bu işlemi yapmak için yetkiniz yok."
+
+#: includes/Admin/OnboardingScreen.php:97
+msgid "iyzico Logo"
+msgstr "iyzico Logosu"
+
+#: includes/Admin/OnboardingScreen.php:99
+msgid "Welcome to iyzico for WooCommerce!"
+msgstr "iyzico for WooCommerce'a hoş geldiniz!"
+
+#: includes/Admin/OnboardingScreen.php:100
+msgid "Let's get you started with accepting payments"
+msgstr "Ödeme almaya başlamanız için kurulumu yapalım"
+
+#: includes/Admin/OnboardingScreen.php:123
+msgid "I Have API Keys"
+msgstr "API Anahtarlarım Var"
+
+#: includes/Admin/OnboardingScreen.php:124
+msgid "Configure your existing iyzico API credentials"
+msgstr "Mevcut iyzico API bilgilerinizi girin"
+
+#: includes/Admin/OnboardingScreen.php:128
+msgid "I Want to Apply"
+msgstr "Başvuru Yapmak İstiyorum"
+
+#: includes/Admin/OnboardingScreen.php:129
+msgid "Apply for a new iyzico merchant account"
+msgstr "Yeni bir iyzico üye işyeri hesabı için başvurun"
+
+#: includes/Admin/OnboardingScreen.php:133
+msgid "Skip Setup"
+msgstr "Kurulumu Atla"
+
+#: includes/Admin/OnboardingScreen.php:146
+msgid "Configure API Keys"
+msgstr "API Anahtarlarını Girin"
+
+#: includes/Admin/OnboardingScreen.php:154
+#: includes/Checkout/CheckoutSettings.php:50
+msgid "Environment"
+msgstr "Ortam"
+
+#: includes/Admin/OnboardingScreen.php:156
+#: includes/Checkout/CheckoutSettings.php:56
+msgid "Sandbox / Test"
+msgstr "Sandbox / Test"
+
+#: includes/Admin/OnboardingScreen.php:157
+#: includes/Checkout/CheckoutSettings.php:55
+msgid "Live"
+msgstr "Canlı"
+
+#: includes/Admin/OnboardingScreen.php:161
+#: includes/Checkout/CheckoutSettings.php:60
+msgid "API Key"
+msgstr "API Anahtarı"
+
+#: includes/Admin/OnboardingScreen.php:163
+msgid "Enter your iyzico API Key"
+msgstr "iyzico API anahtarınızı girin"
+
+#: includes/Admin/OnboardingScreen.php:166
+#: includes/Checkout/CheckoutSettings.php:65
+msgid "Secret Key"
+msgstr "Güvenlik Anahtarı"
+
+#: includes/Admin/OnboardingScreen.php:168
+msgid "Enter your iyzico Secret Key"
+msgstr "iyzico güvenlik anahtarınızı girin"
+
+#: includes/Admin/OnboardingScreen.php:171
+msgid "Back"
+msgstr "Geri"
+
+#: includes/Admin/OnboardingScreen.php:172
+msgid "Skip"
+msgstr "Atla"
+
+#: includes/Admin/OnboardingScreen.php:173
+msgid "Save Settings"
+msgstr "Ayarları Kaydet"
+
+#: includes/Admin/OnboardingScreen.php:196
+msgid "Please fill in all required fields."
+msgstr "Lütfen tüm zorunlu alanları doldurun."
 
 #: includes/Checkout/CheckoutForm.php:84
 msgid "iyzico Checkout"
@@ -103,26 +198,6 @@ msgstr ""
 #: includes/Checkout/CheckoutSettings.php:45
 msgid "Webhook URL"
 msgstr "Webhook URL"
-
-#: includes/Checkout/CheckoutSettings.php:50
-msgid "Environment"
-msgstr "Ortam"
-
-#: includes/Checkout/CheckoutSettings.php:55
-msgid "Live"
-msgstr "Canlı"
-
-#: includes/Checkout/CheckoutSettings.php:56
-msgid "Sandbox / Test"
-msgstr "Sandbox / Test"
-
-#: includes/Checkout/CheckoutSettings.php:60
-msgid "API Key"
-msgstr "API Anahtarı"
-
-#: includes/Checkout/CheckoutSettings.php:65
-msgid "Secret Key"
-msgstr "Güvenlik Anahtarı"
 
 #: includes/Checkout/CheckoutSettings.php:67
 msgid "Leave blank to keep the saved secret key."
@@ -681,15 +756,15 @@ msgstr ""
 "iyzico Checkout iframe’i müşterinin tarayıcısında tamamen yüklendi (iyziInit "
 "algılandı)."
 
-#: includes/Core/Plugin.php:376
+#: includes/Core/Plugin.php:383
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: includes/Core/Plugin.php:381
+#: includes/Core/Plugin.php:388
 msgid "Docs"
 msgstr "Dokümanlar"
 
-#: includes/Core/Plugin.php:386
+#: includes/Core/Plugin.php:393
 msgid "Support"
 msgstr "Destek"
 

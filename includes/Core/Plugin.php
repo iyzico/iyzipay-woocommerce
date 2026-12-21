@@ -4,6 +4,7 @@ namespace Iyzico\IyzipayWoocommerce\Core;
 
 defined('ABSPATH') || exit;
 
+use Iyzico\IyzipayWoocommerce\Admin\OnboardingScreen;
 use Iyzico\IyzipayWoocommerce\Checkout\CheckoutForm;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\BlocksSupport;
 use Iyzico\IyzipayWoocommerce\Common\Helpers\GoogleProductsXml;
@@ -30,6 +31,9 @@ class Plugin
     public static function activate()
     {
         WebhookHelper::getKey();
+
+        // Open the setup screen once after activation (skipped when API keys already exist).
+        set_transient('iyzico_onboarding_redirect', 1, 30);
 
         // Ürün feed'i yalnızca mağaza sahibi ayarlardan açıkça izin verdiyse planlanır
         // (başarılı migration bunu zaten yapar).
@@ -119,6 +123,7 @@ class Plugin
         require_once IYZICO_PLUGIN_PATH.'/includes/Common/Helpers/IyzicoHttpClient.php';
 
         require_once IYZICO_PLUGIN_PATH.'/includes/Admin/SettingsPage.php';
+        require_once IYZICO_PLUGIN_PATH.'/includes/Admin/OnboardingScreen.php';
         require_once IYZICO_PLUGIN_PATH.'/includes/Common/Hooks/AdminHooks.php';
 
         require_once IYZICO_PLUGIN_PATH.'/includes/Checkout/CheckoutSettings.php';
@@ -143,6 +148,8 @@ class Plugin
 
             $adminHooks = new AdminHooks();
             $adminHooks->register();
+
+            (new OnboardingScreen())->register();
         }
     }
 

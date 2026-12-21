@@ -91,6 +91,7 @@ Developers can let the plugin register the feed URL automatically by adding `def
   * Security : Password-protected products are no longer included in the public product feed.
   * New : "Update webhook URL in iyzico" link in the settings registers the store's webhook URL with iyzico; regenerating the webhook key re-registers it automatically.
   * Change : iyzipay-php SDK updated to 2.0.64.
+  * New : The setup screen from 3.5.28 (enter existing API keys or apply for an iyzico account) is back. It opens once after activation when no API keys are set. Only administrators can open it or save keys, and the environment can only be one of the two iyzico API addresses.
   * New : Buyer Protection can show only the page overlay or only the product detail widget ("Only Overlay Script", "Only Product Detail Script"), as in 3.5.28.
   * New : Order notes when an iyzico payment is started, when the customer is redirected to the iyzico payment page, and when the payment form has loaded in the customer's browser (as in 3.5.28). The form-loaded note is accepted only with the order's key, so it cannot be added to other orders.
   * Change : Tested up to WordPress 7.2.
