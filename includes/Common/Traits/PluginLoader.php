@@ -2,25 +2,25 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Traits;
 
-/**
- * PluginLoader
- *
- * @package Iyzico\IyzipayWoocommerce\Common\Traits
- */
-trait PluginLoader {
-	private static $instance = null;
+defined('ABSPATH') || exit;
 
-	public static function getInstance() {
-		if ( self::$instance === null ) {
-			self::$instance = new self();
-		}
+trait PluginLoader
+{
+    private static $instance = null;
 
-		return self::$instance;
-	}
+    public static function init()
+    {
+        return static::getInstance()->run();
+    }
 
-	abstract public function run();
+    abstract public function run();
 
-	public static function init() {
-		return static::getInstance()->run();
-	}
+    public static function getInstance()
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
 }

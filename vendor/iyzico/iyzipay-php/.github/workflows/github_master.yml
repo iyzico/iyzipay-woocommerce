@@ -9,13 +9,27 @@ on:
   push:
     branches: [ "master" ]
 
+# Run releases one at a time. A run waiting in the queue starts only after the
+# previous one has pushed its version commit, so it sees the latest VERSION.
+concurrency:
+  group: release-master
+  cancel-in-progress: false
+
 jobs:
+  test:
+    uses: ./.github/workflows/github_pull_request.yml
+
   build:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+          ref: master   # latest master, including the previous run's version commit
 
       - name: Update Release Number
         run: |
@@ -34,12 +48,16 @@ jobs:
           sed -i -e's/'$current_release'/'$new_release'/g' src/Iyzipay/IyzipayResource.php VERSION
 
       - name: Github Tasks
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN_GITHUB }} 
         run: |
           set -e
           git config user.name "iyzico-ci"
-          git config user.email iyzico-ci@iyzico.com
+          git config user.email "iyzico-ci@iyzico.com"
+          git remote set-url origin https://iyzico-ci:$GH_TOKEN@github.com/iyzico/iyzipay-php
           git add .
           git commit -m "Automatic commit by iyzico-ci v${{env.NEW_RELEASE}}"
+          git status
           git push origin master
           git tag -a v${{env.NEW_RELEASE}} -m "Automatic tag by iyzico-ci v${{env.NEW_RELEASE}}"
           git push origin v${{env.NEW_RELEASE}}

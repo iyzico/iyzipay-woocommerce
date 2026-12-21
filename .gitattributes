@@ -1,0 +1,50 @@
+# Keep `git archive` output in line with .distignore (the release zip).
+
+# Repository and OS metadata
+.git* export-ignore
+.distignore export-ignore
+.DS_Store export-ignore
+._* export-ignore
+Thumbs.db export-ignore
+.idea export-ignore
+.vscode export-ignore
+*.swp export-ignore
+*~ export-ignore
+
+# Development, build and planning files
+/bin export-ignore
+/tests export-ignore
+/dist export-ignore
+/node_modules export-ignore
+/composer.lock export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpunit.xml export-ignore
+/phpunit.xml.dist export-ignore
+/phpcs.xml export-ignore
+/phpcs.xml.dist export-ignore
+/.phpcs.xml.dist export-ignore
+/phpstan.neon export-ignore
+/phpstan.neon.dist export-ignore
+/REMEDIATION-PLAN.md export-ignore
+*.zip export-ignore
+*.log export-ignore
+
+# iyzipay-php SDK: only src/, IyzipayBootstrap.php and LICENSE are kept.
+/vendor/iyzico/iyzipay-php/samples export-ignore
+/vendor/iyzico/iyzipay-php/tests export-ignore
+/vendor/iyzico/iyzipay-php/README.md export-ignore
+/vendor/iyzico/iyzipay-php/composer.json export-ignore
+/vendor/iyzico/iyzipay-php/phpunit.xml export-ignore
+/vendor/iyzico/iyzipay-php/phpunit.xml.dist export-ignore
+
+# Same clutter in any other Composer package added later
+/vendor/*/*/samples export-ignore
+/vendor/*/*/sample export-ignore
+/vendor/*/*/examples export-ignore
+/vendor/*/*/example export-ignore
+/vendor/*/*/tests export-ignore
+/vendor/*/*/test export-ignore
+/vendor/*/*/docs export-ignore
+/vendor/*/*/doc export-ignore
+/vendor/bin export-ignore

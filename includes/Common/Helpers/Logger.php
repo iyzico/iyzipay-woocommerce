@@ -2,40 +2,29 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Helpers;
 
+defined('ABSPATH') || exit;
+
 use Iyzico\IyzipayWoocommerce\Common\Abstracts\AbstractLogger;
 
-/**
- * Class Logger
- *
- * @package Iyzico\IyzipayWoocommerce\Common\Helpers
- */
-class Logger extends AbstractLogger {
+class Logger extends AbstractLogger
+{
+    public function info(string $message): void
+    {
+        $this->log('info', $message);
+    }
 
-	/**
-	 * @param string $message
-	 *
-	 * @return void
-	 */
-	public function info( string $message ): void {
-		$this->log( self::INFO_LOG, 'INFO', $message );
-	}
+    public function error(string $message): void
+    {
+        $this->log('error', $message);
+    }
 
-	/**
-	 * @param string $message
-	 *
-	 * @return void
-	 */
+    public function warn(string $message): void
+    {
+        $this->log('warning', $message);
+    }
 
-	public function error( string $message ): void {
-		$this->log( self::ERROR_LOG, 'ERROR', $message );
-	}
-
-	/**
-	 * @param string $message
-	 *
-	 * @return void
-	 */
-	public function warn( string $message ): void {
-		$this->log( self::WARN_LOG, 'WARNING', $message );
-	}
+    public function webhook(string $message): void
+    {
+        $this->log('info', $message, self::WEBHOOK_SOURCE);
+    }
 }

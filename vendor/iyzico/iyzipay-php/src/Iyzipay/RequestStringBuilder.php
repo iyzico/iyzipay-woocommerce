@@ -68,7 +68,7 @@ class RequestStringBuilder
      * @param array $array
      * @return RequestStringBuilder
      */
-    public function appendArray($key, array $array = null)
+    public function appendArray($key, ?array $array = null)
     {
         if (isset($array)) {
             $appendedValue = "";
@@ -165,6 +165,9 @@ class RequestStringBuilder
         if($type == 'reporting') {
             if($request->getPaymentConversationId()) {
                 $stringQuery .= "?paymentConversationId=" . $request->getPaymentConversationId();
+            }
+            if($request->getPaymentId()) {
+                $stringQuery .= "?paymentId=" . $request->getPaymentId();
             }
         }
 

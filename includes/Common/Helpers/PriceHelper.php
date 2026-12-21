@@ -2,67 +2,43 @@
 
 namespace Iyzico\IyzipayWoocommerce\Common\Helpers;
 
-class PriceHelper {
+defined('ABSPATH') || exit;
 
-	public function subTotalPriceCalc( $items, $data ) {
+class PriceHelper
+{
 
-		$price = 0;
+    public function priceParser($price)
+    {
+        // A float cast to string follows the precision ini (19.989999999999998 at precision=17).
+        if (is_numeric($price)) {
+            $price = number_format((float) $price, 2, '.', '');
+        }
 
-		$itemSize = count( $items );
-		if ( ! $itemSize ) {
-			$price = $data->get_total();
+        if (strpos($price, ".") === false) {
+            return $price.".0";
+        }
+        $subStrIndex = 0;
+        $priceReversed = strrev($price);
+        for ($i = 0; $i < strlen($priceReversed); $i++) {
+            if (strcmp($priceReversed[$i], "0") == 0) {
+                $subStrIndex = $i + 1;
+            } elseif (strcmp($priceReversed[$i], ".") == 0) {
+                $priceReversed = "0".$priceReversed;
+                break;
+            } else {
+                break;
+            }
+        }
 
-			return $this->priceParser( $price );
-		}
+        return strrev(substr($priceReversed, $subStrIndex));
+    }
 
-		foreach ( $items as $item ) {
-			if ( $item['variation_id'] ) {
-				$productId = $item['variation_id'];
-			} else {
-				$productId = $item['product_id'];
-			}
+    public function realPrice($salePrice, $regularPrice)
+    {
+        if (empty($salePrice)) {
+            $salePrice = $regularPrice;
+        }
 
-			$product   = wc_get_product( $productId );
-			$realPrice = $this->realPrice( $product->get_sale_price(), $product->get_price() ) * $item['quantity'];
-			$price     += round( $realPrice, 2 );
-		}
-
-		$shipping = intval( $data->get_shipping_total() ) + intval( $data->get_shipping_tax() );
-		if ( $shipping ) {
-			$price += $shipping;
-		}
-
-		return $this->priceParser( $price );
-	}
-
-	public function priceParser( $price ) {
-
-		if ( strpos( $price, "." ) === false ) {
-			return $price . ".0";
-		}
-
-		$subStrIndex   = 0;
-		$priceReversed = strrev( $price );
-
-		for ( $i = 0; $i < strlen( $priceReversed ); $i ++ ) {
-			if ( strcmp( $priceReversed[ $i ], "0" ) == 0 ) {
-				$subStrIndex = $i + 1;
-			} else if ( strcmp( $priceReversed[ $i ], "." ) == 0 ) {
-				$priceReversed = "0" . $priceReversed;
-				break;
-			} else {
-				break;
-			}
-		}
-
-		return strrev( substr( $priceReversed, $subStrIndex ) );
-	}
-
-	protected function realPrice( $salePrice, $regularPrice ) {
-		if ( empty( $salePrice ) ) {
-			$salePrice = $regularPrice;
-		}
-
-		return $salePrice;
-	}
+        return $salePrice;
+    }
 }

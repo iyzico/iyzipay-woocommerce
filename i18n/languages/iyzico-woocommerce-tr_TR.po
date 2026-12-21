@@ -1,0 +1,796 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: iyzico WooCommerce 3.6.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iyzico-"
+"woocommerce\n"
+"POT-Creation-Date: 2026-12-21T10:35:13+00:00\n"
+"PO-Revision-Date: 2026-10-26 08:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: Türkçe\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Plugin Name of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico for WooCommerce"
+msgstr "WooCommerce için iyzico"
+
+#. Plugin URI of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "https://wordpress.org/plugins/iyzico-woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico Payment Gateway for WooCommerce."
+msgstr "WooCommerce için iyzico ödeme altyapısı."
+
+#. Author of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "iyzico"
+msgstr ""
+
+#. Author URI of the plugin
+#: woocommerce-gateway-iyzico.php
+msgid "https://iyzico.com"
+msgstr ""
+
+#: includes/Admin/OnboardingScreen.php:39
+#: includes/Admin/OnboardingScreen.php:40
+msgid "iyzico Onboarding"
+msgstr "iyzico Kurulum"
+
+#: includes/Admin/OnboardingScreen.php:88
+#: includes/Admin/OnboardingScreen.php:186
+msgid "You do not have permission to perform this action."
+msgstr "Bu işlemi yapmak için yetkiniz yok."
+
+#: includes/Admin/OnboardingScreen.php:97
+msgid "iyzico Logo"
+msgstr "iyzico Logosu"
+
+#: includes/Admin/OnboardingScreen.php:99
+msgid "Welcome to iyzico for WooCommerce!"
+msgstr "iyzico for WooCommerce'a hoş geldiniz!"
+
+#: includes/Admin/OnboardingScreen.php:100
+msgid "Let's get you started with accepting payments"
+msgstr "Ödeme almaya başlamanız için kurulumu yapalım"
+
+#: includes/Admin/OnboardingScreen.php:123
+msgid "I Have API Keys"
+msgstr "API Anahtarlarım Var"
+
+#: includes/Admin/OnboardingScreen.php:124
+msgid "Configure your existing iyzico API credentials"
+msgstr "Mevcut iyzico API bilgilerinizi girin"
+
+#: includes/Admin/OnboardingScreen.php:128
+msgid "I Want to Apply"
+msgstr "Başvuru Yapmak İstiyorum"
+
+#: includes/Admin/OnboardingScreen.php:129
+msgid "Apply for a new iyzico merchant account"
+msgstr "Yeni bir iyzico üye işyeri hesabı için başvurun"
+
+#: includes/Admin/OnboardingScreen.php:133
+msgid "Skip Setup"
+msgstr "Kurulumu Atla"
+
+#: includes/Admin/OnboardingScreen.php:146
+msgid "Configure API Keys"
+msgstr "API Anahtarlarını Girin"
+
+#: includes/Admin/OnboardingScreen.php:154
+#: includes/Checkout/CheckoutSettings.php:50
+msgid "Environment"
+msgstr "Ortam"
+
+#: includes/Admin/OnboardingScreen.php:156
+#: includes/Checkout/CheckoutSettings.php:56
+msgid "Sandbox / Test"
+msgstr "Sandbox / Test"
+
+#: includes/Admin/OnboardingScreen.php:157
+#: includes/Checkout/CheckoutSettings.php:55
+msgid "Live"
+msgstr "Canlı"
+
+#: includes/Admin/OnboardingScreen.php:161
+#: includes/Checkout/CheckoutSettings.php:60
+msgid "API Key"
+msgstr "API Anahtarı"
+
+#: includes/Admin/OnboardingScreen.php:163
+msgid "Enter your iyzico API Key"
+msgstr "iyzico API anahtarınızı girin"
+
+#: includes/Admin/OnboardingScreen.php:166
+#: includes/Checkout/CheckoutSettings.php:65
+msgid "Secret Key"
+msgstr "Güvenlik Anahtarı"
+
+#: includes/Admin/OnboardingScreen.php:168
+msgid "Enter your iyzico Secret Key"
+msgstr "iyzico güvenlik anahtarınızı girin"
+
+#: includes/Admin/OnboardingScreen.php:171
+msgid "Back"
+msgstr "Geri"
+
+#: includes/Admin/OnboardingScreen.php:172
+msgid "Skip"
+msgstr "Atla"
+
+#: includes/Admin/OnboardingScreen.php:173
+msgid "Save Settings"
+msgstr "Ayarları Kaydet"
+
+#: includes/Admin/OnboardingScreen.php:196
+msgid "Please fill in all required fields."
+msgstr "Lütfen tüm zorunlu alanları doldurun."
+
+#: includes/Checkout/CheckoutForm.php:84
+msgid "iyzico Checkout"
+msgstr "iyzico Ödeme Formu"
+
+#: includes/Checkout/CheckoutForm.php:93 includes/Pwi/Pwi.php:84
+msgid "Best Payment Solution"
+msgstr "En iyi İşletmeler için En iyi Ödeme Çözümleri"
+
+#: includes/Checkout/CheckoutForm.php:193
+msgid "Saved (hidden)"
+msgstr "Kayıtlı (gizli)"
+
+#: includes/Checkout/CheckoutForm.php:231
+msgid "Order initialized via iyzico Checkout."
+msgstr "Sipariş iyzico Checkout üzerinden başlatıldı."
+
+#: includes/Checkout/CheckoutForm.php:235 includes/Pwi/Pwi.php:97
+msgid "This order will be processed on the iyzico payment page."
+msgstr "Bu sipariş, iyzico ödeme sayfasında işleme alınacaktır."
+
+#: includes/Checkout/CheckoutForm.php:240
+msgid "Customer was redirected to iyzico hosted payment page (redirect flow)."
+msgstr ""
+"Müşteri iyzico barındırılan ödeme sayfasına yönlendirildi (redirect akışı)."
+
+#: includes/Checkout/CheckoutForm.php:253
+#: includes/Checkout/CheckoutForm.php:271
+#: includes/Checkout/CheckoutForm.php:367
+#: includes/Checkout/CheckoutForm.php:377
+#: includes/Checkout/CheckoutForm.php:391 includes/Checkout/CheckoutView.php:64
+#: includes/Common/Helpers/PaymentProcessor.php:1772 includes/Pwi/Pwi.php:110
+#: includes/Pwi/Pwi.php:118 includes/Pwi/Pwi.php:216 includes/Pwi/Pwi.php:226
+#: includes/Pwi/Pwi.php:250
+msgid "An unknown error occurred during the payment process. Please try again."
+msgstr ""
+"Ödeme işlemi sırasında bilinmeyen bir hata oluştu. Lütfen tekrar deneyin."
+
+#: includes/Checkout/CheckoutForm.php:426
+#: includes/Common/Helpers/PaymentProcessor.php:517
+msgid "Payment failed."
+msgstr "Ödeme başarısız oldu."
+
+#: includes/Checkout/CheckoutSettings.php:37
+msgid "Update webhook URL in iyzico"
+msgstr "Webhook URL'sini iyzico'da güncelle"
+
+#: includes/Checkout/CheckoutSettings.php:39
+#: includes/Common/Hooks/AdminHooks.php:180
+msgid "Regenerate webhook key"
+msgstr "Webhook anahtarını yeniden oluştur"
+
+#: includes/Checkout/CheckoutSettings.php:40
+msgid ""
+"Regenerating replaces the key and sends the new webhook URL to iyzico. If "
+"that fails, update the webhook URL in your iyzico merchant panel yourself, "
+"otherwise iyzico notifications will not reach your store."
+msgstr ""
+"Yeniden oluşturma anahtarı değiştirir ve yeni webhook URL'sini iyzico'ya "
+"gönderir. Gönderim başarısız olursa webhook URL'sini iyzico üye işyeri "
+"panelinde kendiniz güncelleyin, aksi halde iyzico bildirimleri mağazanıza "
+"ulaşmaz."
+
+#: includes/Checkout/CheckoutSettings.php:45
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+#: includes/Checkout/CheckoutSettings.php:67
+msgid "Leave blank to keep the saved secret key."
+msgstr "Kayıtlı güvenlik anahtarını korumak için boş bırakın."
+
+#: includes/Checkout/CheckoutSettings.php:72
+msgid "Payment Value"
+msgstr "Ödeme Seçeneği Metni"
+
+#: includes/Checkout/CheckoutSettings.php:74
+msgid "This message will show to the user during checkout."
+msgstr "Bu mesaj ödeme sırasında kullanıcıya gösterecektir."
+
+#: includes/Checkout/CheckoutSettings.php:75
+#: includes/Common/Abstracts/Config.php:46
+#: includes/Common/Abstracts/Config.php:47
+msgid "Pay with Bank/Debit Card"
+msgstr "Banka/Kredi Kartı ile Öde"
+
+#: includes/Checkout/CheckoutSettings.php:78
+msgid "Payment Form Description Value"
+msgstr "Ödeme Seçeneği Açıklaması"
+
+#: includes/Checkout/CheckoutSettings.php:80
+#: includes/Checkout/CheckoutSettings.php:97
+msgid "This controls the description which the user sees during checkout."
+msgstr "Ödeme sırasında kullanıcın gördüğü açıklamayı kontrol eder."
+
+#: includes/Checkout/CheckoutSettings.php:82
+#: includes/Common/Abstracts/Config.php:48
+msgid "Pay with your credit card or debit card via iyzico."
+msgstr "Kredi kartı veya banka kartı ile güvenli ödeme yapabilirsiniz."
+
+#: includes/Checkout/CheckoutSettings.php:85
+msgid "Payment Form Design"
+msgstr "Ödeme Formu Görünümü"
+
+#: includes/Checkout/CheckoutSettings.php:89
+msgid "Responsive"
+msgstr "Responsive"
+
+#: includes/Checkout/CheckoutSettings.php:90
+msgid "Popup"
+msgstr "Popup"
+
+#: includes/Checkout/CheckoutSettings.php:91
+msgid "Redirect"
+msgstr "Yönlendirme"
+
+#: includes/Checkout/CheckoutSettings.php:95
+msgid "Payment Checkout Value"
+msgstr "Ödeme Ekran Mesajı"
+
+#: includes/Checkout/CheckoutSettings.php:99
+#: includes/Common/Abstracts/Config.php:42
+msgid ""
+"Thank you for your order, please enter your card information in the payment "
+"form below to pay with iyzico checkout."
+msgstr ""
+"Siparişiniz için teşekkür ederiz, iyzico ile ödemek için aşağıdaki ödeme "
+"formu alanına kart bilgilerinizi girebilirsiniz. "
+
+#: includes/Checkout/CheckoutSettings.php:106
+msgid "Order Status"
+msgstr "Sipariş Durumu"
+
+#: includes/Checkout/CheckoutSettings.php:108
+msgid "Recommended, Default"
+msgstr "Önerilen, Varsayılan"
+
+#: includes/Checkout/CheckoutSettings.php:112
+msgid "Default"
+msgstr "Varsayılan"
+
+#: includes/Checkout/CheckoutSettings.php:113
+msgid "Processing"
+msgstr "İşleniyor"
+
+#: includes/Checkout/CheckoutSettings.php:114
+msgid "On-Hold"
+msgstr "Beklemede"
+
+#: includes/Checkout/CheckoutSettings.php:115
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#: includes/Checkout/CheckoutSettings.php:119
+msgid "Buyer Protection - Logo"
+msgstr "Alıcı Koruması - Logo"
+
+#: includes/Checkout/CheckoutSettings.php:124
+msgid "Bottom Left + Product Detail"
+msgstr "Alt Sol + Ürün Detay"
+
+#: includes/Checkout/CheckoutSettings.php:125
+msgid "Bottom Right + Product Detail"
+msgstr "Alt Sağ + Ürün Detay"
+
+#: includes/Checkout/CheckoutSettings.php:126
+msgid "Only Overlay Script"
+msgstr "Sadece Korumalı Alışveriş Göster"
+
+#: includes/Checkout/CheckoutSettings.php:127
+msgid "Only Product Detail Script"
+msgstr "Sadece Ürün Detay Göster"
+
+#: includes/Checkout/CheckoutSettings.php:128
+msgid "Hide"
+msgstr "Gizli"
+
+#: includes/Checkout/CheckoutSettings.php:132
+msgid "Payment Form Language"
+msgstr "Ödeme Formu Dili"
+
+#: includes/Checkout/CheckoutSettings.php:137
+msgid "Turkish"
+msgstr "Türkçe"
+
+#: includes/Checkout/CheckoutSettings.php:138
+msgid "English"
+msgstr "İngilizce"
+
+#: includes/Checkout/CheckoutSettings.php:142
+msgid "Affiliate Network"
+msgstr "Affiliate Network"
+
+#: includes/Checkout/CheckoutSettings.php:145
+msgid "Payment source for agency"
+msgstr "Ajans için ödeme kaynağı"
+
+#: includes/Checkout/CheckoutSettings.php:150 includes/Pwi/PwiSettings.php:18
+msgid "Enable/Disable"
+msgstr "Eklenti Durumu"
+
+#: includes/Checkout/CheckoutSettings.php:151
+msgid "Enable iyzico Checkout Form"
+msgstr "iyzico Ödeme Formunu Etkinleştir"
+
+#: includes/Checkout/CheckoutSettings.php:156
+msgid "Request Log"
+msgstr "İstek Kaydı"
+
+#: includes/Checkout/CheckoutSettings.php:157
+msgid "Enable request log"
+msgstr "İstek kaydını etkinleştir"
+
+#: includes/Checkout/CheckoutSettings.php:158
+msgid "Logs are stored in a protected folder under wp-content/uploads."
+msgstr "Kayıtlar wp-content/uploads altındaki korumalı bir klasörde saklanır."
+
+#: includes/Checkout/CheckoutSettings.php:163
+msgid "Product Feed"
+msgstr "Ürün Feed'i"
+
+#: includes/Checkout/CheckoutSettings.php:164
+msgid "Share my product feed with iyzico"
+msgstr "Ürün feed'imi iyzico ile paylaş"
+
+#: includes/Checkout/CheckoutSettings.php:175
+msgid "Only administrators can change this setting."
+msgstr "Bu ayarı yalnızca yöneticiler değiştirebilir."
+
+#: includes/Checkout/CheckoutSettings.php:209
+msgid ""
+"When enabled, a daily product XML feed (product names, descriptions, prices, "
+"stock and images) is published under wp-content/uploads/iyzico-google-"
+"products/. Enter its URL in the iyzico merchant panel under Settings > "
+"Company Settings > Upload Your Products with XML. Disabling it stops the "
+"schedule and deletes the published feed."
+msgstr ""
+"Etkinleştirildiğinde, ürünlerinizin günlük XML feed'i (ürün adları, "
+"açıklamalar, fiyatlar, stok ve görseller) wp-content/uploads/iyzico-google-"
+"products/ altında yayınlanır. Feed adresini iyzico işyeri panelinde Ayarlar "
+"> Firma Ayarları > Ürünlerinizi XML ile Yükleyin bölümüne girin. Devre dışı "
+"bırakıldığında zamanlama durdurulur ve yayınlanan feed silinir."
+
+#. translators: %s: product feed URL
+#: includes/Checkout/CheckoutSettings.php:217
+msgid "Feed URL: %s"
+msgstr "Feed adresi: %s"
+
+#: includes/Common/Abstracts/Config.php:64
+#: includes/Common/Abstracts/Config.php:65 includes/Pwi/Pwi.php:75
+msgid "Pay with iyzico"
+msgstr "iyzico ile Öde"
+
+#: includes/Common/Abstracts/Config.php:66
+msgid ""
+"Your money safe with iyzico! Store your iyzico card and enjoy one-click "
+"payment. All your transactions under the iyzico Buyer Protection guarantee. "
+"Get live support 24/7."
+msgstr ""
+"iyzico ile Öde-Şimdi Kolay! Alışverişini ister iyzico bakiyenle, ister saklı "
+"kartınla, ister havale/EFT yöntemi ile kolayca öde; aklına takılan herhangi "
+"bir konuda iyzico Korumalı Alışveriş avantajıyla 7/24 canlı destek al."
+
+#: includes/Common/Helpers/PaymentProcessor.php:98
+msgid ""
+"Payment token is missing. Please try again or contact the store owner if the "
+"problem persists."
+msgstr ""
+"Ödemeye ait token bulunamadı. Lütfen tekrar deneyin veya mağaza sahibi ile "
+"iletişime geçiniz."
+
+#: includes/Common/Helpers/PaymentProcessor.php:112
+msgid ""
+"Your payment could not be matched to an order. If you were charged, please "
+"contact the store."
+msgstr ""
+"Ödemeniz bir siparişle eşleştirilemedi. Ücret tahsil edildiyse lütfen mağaza "
+"ile iletişime geçin."
+
+#: includes/Common/Helpers/PaymentProcessor.php:210
+#: includes/Common/Helpers/PaymentProcessor.php:415
+#: includes/Common/Helpers/PaymentProcessor.php:450
+#: includes/Common/Helpers/PaymentProcessor.php:495
+msgid "Order not found."
+msgstr "Sipariş bulunamadı."
+
+#. translators: 1: iyzico payment ID, 2: iyzico payment status, 3: paid amount, 4: number of installments
+#: includes/Common/Helpers/PaymentProcessor.php:459
+msgid ""
+"The iyzico payment result could not be applied because another request was "
+"updating this order. iyzico result: payment ID %1$s, payment status %2$s, "
+"paid amount %3$s, installments %4$s. If the order status, installment fee or "
+"card details are missing, check the payment in the iyzico merchant panel."
+msgstr ""
+"Bu sipariş o sırada başka bir istek tarafından güncellendiği için iyzico "
+"ödeme sonucu uygulanamadı. iyzico sonucu: ödeme ID %1$s, ödeme durumu %2$s, "
+"ödenen tutar %3$s, taksit sayısı %4$s. Sipariş durumu, taksit komisyonu veya "
+"kart bilgileri eksikse ödemeyi iyzico üye işyeri panelinden kontrol edin."
+
+#: includes/Common/Helpers/PaymentProcessor.php:502
+msgid ""
+"The iyzico payment result could not be confirmed: no valid answer was "
+"received from iyzico. The iyzico webhook or a manual check in the iyzico "
+"merchant panel will settle this order."
+msgstr ""
+"iyzico ödeme sonucu doğrulanamadı: iyzico'dan geçerli bir yanıt alınamadı. "
+"Bu sipariş, iyzico webhook bildirimiyle veya iyzico üye işyeri panelinden "
+"yapılacak bir kontrolle sonuçlandırılacaktır."
+
+#. translators: 1: iyzico payment ID, 2: iyzico conversation ID
+#: includes/Common/Helpers/PaymentProcessor.php:628
+msgid "Payment ID: %1$s Conversation ID: %2$s"
+msgstr "Ödeme ID: %1$s Conversation ID: %2$s"
+
+#: includes/Common/Helpers/PaymentProcessor.php:635
+msgid "TEST PAYMENT"
+msgstr "TEST ÖDEMESİ"
+
+#: includes/Common/Helpers/PaymentProcessor.php:685
+msgid "Installment Commission"
+msgstr "Taksit Komisyonu"
+
+#: includes/Common/Helpers/PaymentProcessor.php:814
+#: includes/Common/Helpers/PaymentProcessor.php:1969
+msgid "iyzico Bank transfer/EFT payment is pending."
+msgstr "iyzico Banka transferi/EFT ödemesi bekleniyor."
+
+#: includes/Common/Helpers/PaymentProcessor.php:820
+#: includes/Common/Helpers/PaymentProcessor.php:1970
+msgid "The shopping credit transaction has been initiated."
+msgstr "Alışveriş kredisi işlemi başlatıldı."
+
+#. translators: 1: iyzico payment ID, 2: payment method the order had been switched to
+#: includes/Common/Helpers/PaymentProcessor.php:1000
+msgid ""
+"iyzico payment %1$s paid this order, which had been switched to another "
+"payment method (%2$s). The payment method was set back to iyzico, so refunds "
+"made from WooCommerce go to payment %1$s. If the customer also pays with "
+"%2$s, refund one of the two payments."
+msgstr ""
+"%1$s ID'li iyzico ödemesi, başka bir ödeme yöntemine (%2$s) geçirilmiş olan "
+"bu siparişi ödedi. Ödeme yöntemi yeniden iyzico olarak ayarlandı; "
+"WooCommerce üzerinden yapılan iadeler %1$s ID'li ödemeye yapılır. Müşteri "
+"%2$s ile de ödeme yaparsa iki ödemeden birini iade edin."
+
+#. translators: 1: iyzico payment ID that paid the order, 2: comma-separated iyzico payment IDs held earlier on the order
+#: includes/Common/Helpers/PaymentProcessor.php:1009
+msgid ""
+"iyzico payment %1$s paid this order. The iyzico payments held earlier on "
+"this order (%2$s) were not applied: refund them in the iyzico merchant panel "
+"unless that was already done. Refunds made from WooCommerce go to payment "
+"%1$s."
+msgstr ""
+"Bu sipariş, %1$s ID'li iyzico ödemesiyle ödendi. Bu siparişte daha önce "
+"bekletilen iyzico ödemeleri (%2$s) uygulanmadı: henüz yapılmadıysa bunları "
+"iyzico üye işyeri panelinden iade edin. WooCommerce üzerinden yapılan "
+"iadeler %1$s ID'li ödemeye yapılır."
+
+#. translators: 1: basket ID returned by iyzico, 2: WooCommerce order ID
+#: includes/Common/Helpers/PaymentProcessor.php:1057
+msgid "basket ID %1$s in the iyzico result, %2$s expected"
+msgstr "iyzico sonucundaki sepet ID %1$s, beklenen %2$s"
+
+#. translators: 1: currency returned by iyzico, 2: order currency
+#: includes/Common/Helpers/PaymentProcessor.php:1069
+msgid "currency %1$s in the iyzico result, %2$s on the order"
+msgstr "iyzico sonucundaki para birimi %1$s, siparişteki %2$s"
+
+#. translators: 1: order total when the payment form was created, 2: current order total
+#: includes/Common/Helpers/PaymentProcessor.php:1088
+msgid "order total %1$s when the payment form was created, %2$s now"
+msgstr "ödeme formu oluşturulduğunda sipariş tutarı %1$s, şu anda %2$s"
+
+#. translators: 1: paid amount returned by iyzico, 2: order total when the payment form was created
+#: includes/Common/Helpers/PaymentProcessor.php:1098
+msgid "paid amount %1$s in the iyzico result is less than the order total %2$s"
+msgstr "iyzico sonucundaki ödenen tutar (%1$s) sipariş tutarından (%2$s) az"
+
+#. translators: 1: price returned by iyzico, 2: expected price
+#: includes/Common/Helpers/PaymentProcessor.php:1107
+msgid "price %1$s in the iyzico result, %2$s expected"
+msgstr "iyzico sonucundaki fiyat %1$s, beklenen %2$s"
+
+#. translators: 1: paid amount returned by iyzico, 2: price returned by iyzico
+#: includes/Common/Helpers/PaymentProcessor.php:1116
+msgid "paid amount %1$s in the iyzico result is less than the price %2$s"
+msgstr "iyzico sonucundaki ödenen tutar (%1$s) fiyattan (%2$s) az"
+
+#: includes/Common/Helpers/PaymentProcessor.php:1124
+msgid ""
+"the iyzico response signature does not match, so the result could not be "
+"authenticated"
+msgstr ""
+"iyzico yanıt imzası eşleşmiyor, bu nedenle sonucun iyzico'dan geldiği "
+"doğrulanamadı"
+
+#: includes/Common/Helpers/PaymentProcessor.php:1165
+msgid ""
+"The iyzico response signature did not match. The payment was applied because "
+"signature enforcement is turned off; check the payment in the iyzico "
+"merchant panel."
+msgstr ""
+"iyzico yanıt imzası eşleşmedi. İmza kontrolü zorunlu olmadığı için ödeme "
+"uygulandı; ödemeyi iyzico üye işyeri panelinden kontrol edin."
+
+#. translators: 1: iyzico payment ID, 2: list of mismatches
+#: includes/Common/Helpers/PaymentProcessor.php:1193
+msgid ""
+"iyzico payment %1$s was recorded but does not match this order: %2$s. The "
+"order was not marked as paid. Check the payment in the iyzico merchant "
+"panel, then complete the order or refund the payment."
+msgstr ""
+"%1$s ID'li iyzico ödemesi kaydedildi ancak bu siparişle eşleşmiyor: %2$s. "
+"Sipariş ödendi olarak işaretlenmedi. Ödemeyi iyzico üye işyeri panelinden "
+"kontrol edin, ardından siparişi tamamlayın veya ödemeyi iade edin."
+
+#. translators: 1: iyzico payment ID iyzico rejected, 2: comma-separated iyzico payment IDs still under review
+#: includes/Common/Helpers/PaymentProcessor.php:1250
+msgid ""
+"iyzico rejected payment %1$s in its fraud review; it was not applied to this "
+"order. iyzico still reviews payment %2$s on this order: do not ship the "
+"order until iyzico approves that payment."
+msgstr ""
+"iyzico, %1$s ID'li ödemeyi fraud incelemesinde reddetti; ödeme bu siparişe "
+"uygulanmadı. Bu siparişteki %2$s ID'li ödeme iyzico tarafından hâlâ "
+"inceleniyor: iyzico bu ödemeyi onaylayana kadar siparişi göndermeyin."
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:1257
+msgid ""
+"iyzico rejected payment %s in its fraud review. The order was not marked as "
+"paid and must not be shipped. Check the payment under Suspicious "
+"Transactions in the iyzico merchant panel, then cancel the order."
+msgstr ""
+"iyzico, %s ID'li ödemeyi fraud incelemesinde reddetti. Sipariş ödendi olarak "
+"işaretlenmedi ve gönderilmemelidir. Ödemeyi iyzico üye işyeri panelindeki "
+"Şüpheli İşlemler bölümünden kontrol edin, ardından siparişi iptal edin."
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:1263
+msgid ""
+"iyzico payment %s is under fraud review by iyzico. The order was not marked "
+"as paid; do not ship it until iyzico approves the payment. Check the payment "
+"under Suspicious Transactions in the iyzico merchant panel, then complete or "
+"cancel the order."
+msgstr ""
+"%s ID'li iyzico ödemesi iyzico tarafından fraud incelemesinde. Sipariş "
+"ödendi olarak işaretlenmedi; iyzico ödemeyi onaylayana kadar siparişi "
+"göndermeyin. Ödemeyi iyzico üye işyeri panelindeki Şüpheli İşlemler "
+"bölümünden kontrol edin, ardından siparişi tamamlayın veya iptal edin."
+
+#. translators: 1: new iyzico payment ID, 2: paid amount, 3: currency, 4: iyzico payment ID the order is settled with
+#: includes/Common/Helpers/PaymentProcessor.php:1442
+msgid ""
+"Duplicate payment: iyzico payment %1$s (%2$s %3$s) was received for this "
+"order, which was already paid with iyzico payment %4$s. The customer may "
+"have been charged twice. Refund payment %1$s in the iyzico merchant panel; "
+"refunds made from WooCommerce go to payment %4$s."
+msgstr ""
+"Mükerrer ödeme: Daha önce %4$s ID'li iyzico ödemesiyle ödenmiş olan bu "
+"sipariş için %1$s ID'li iyzico ödemesi (%2$s %3$s) alındı. Müşteriden iki "
+"kez tahsilat yapılmış olabilir. %1$s ID'li ödemeyi iyzico üye işyeri "
+"panelinden iade edin; WooCommerce üzerinden yapılan iadeler %4$s ID'li "
+"ödemeye yapılır."
+
+#. translators: 1: iyzico payment ID, 2: paid amount, 3: currency, 4: payment method of the order, 5: transaction ID of the order
+#: includes/Common/Helpers/PaymentProcessor.php:1520
+msgid ""
+"Duplicate payment: iyzico payment %1$s (%2$s %3$s) was received for this "
+"order, which was already paid by other means (payment method: %4$s, "
+"transaction ID: %5$s). The customer may have been charged twice. The iyzico "
+"payment was not applied to the order: unless the order was paid with it, "
+"refund it in the iyzico merchant panel."
+msgstr ""
+"Mükerrer ödeme: Başka bir yolla (ödeme yöntemi: %4$s, işlem ID: %5$s) "
+"ödenmiş olan bu sipariş için %1$s ID'li iyzico ödemesi (%2$s %3$s) alındı. "
+"Müşteriden iki kez tahsilat yapılmış olabilir. iyzico ödemesi siparişe "
+"uygulanmadı: sipariş bu ödemeyle ödenmediyse ödemeyi iyzico üye işyeri "
+"panelinden iade edin."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1718
+msgid ""
+"We are still confirming your payment with iyzico. Your order will be updated "
+"as soon as iyzico confirms it; please contact us before trying to pay again."
+msgstr ""
+"Ödemeniz iyzico ile hâlâ doğrulanıyor. iyzico onayladığı anda siparişiniz "
+"güncellenecektir; tekrar ödeme yapmayı denemeden önce lütfen bizimle "
+"iletişime geçin."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1900
+msgid "This payment was confirmed via webhook."
+msgstr "Bu ödeme webhook ile onaylandı."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1901
+msgid "The shopping loan transaction was completed successfully."
+msgstr "Alışveriş kredisi işlemi başarıyla tamamlandı."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1902
+msgid "The bank transfer transaction was completed successfully."
+msgstr "Banka transfer işlemi başarıyla tamamlandı."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1903
+msgid "The balance payment transaction was completed successfully."
+msgstr "Bakiye ödeme işlemi başarıyla tamamlandı."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1904
+msgid "The BKM Express transaction was completed successfully."
+msgstr "BKM Express işlemi başarıyla tamamlandı."
+
+#. translators: %s: iyzico webhook event type, e.g. CONTACTLESS_AUTH
+#: includes/Common/Helpers/PaymentProcessor.php:1914
+msgid "This payment was confirmed via iyzico webhook (%s)."
+msgstr "Bu ödeme iyzico webhook ile onaylandı (%s)."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1922
+msgid "The shopping loan transaction failed."
+msgstr "Alışveriş kredisi işlemi başarısız oldu."
+
+#: includes/Common/Helpers/PaymentProcessor.php:1971
+msgid "Currently in the process of applying for a shopping loan."
+msgstr "Alışveriş kredisi başvurusu sürecindedir."
+
+#. translators: %s: iyzico payment ID
+#: includes/Common/Helpers/PaymentProcessor.php:2111
+msgid "iyzico payment %s was confirmed by a later check with iyzico."
+msgstr ""
+"%s ID'li iyzico ödemesi, iyzico ile yapılan sonraki bir kontrolde onaylandı."
+
+#: includes/Common/Helpers/RefundProcessor.php:48
+msgid "iyzico payment record not found for this order."
+msgstr "Bu sipariş için iyzico ödeme kaydı bulunamadı."
+
+#. translators: %s: refunded amount
+#: includes/Common/Helpers/RefundProcessor.php:91
+msgid "Refunded %s"
+msgstr "İade edildi %s"
+
+#: includes/Common/Helpers/RefundProcessor.php:106
+msgid "Refund failed."
+msgstr "İade başarısız oldu."
+
+#. translators: %s: error message returned by iyzico
+#: includes/Common/Helpers/RefundProcessor.php:112
+msgid "iyzico refund failed: %s"
+msgstr "iyzico iadesi başarısız oldu: %s"
+
+#: includes/Common/Helpers/RefundProcessor.php:141
+msgid "iyzico payment ID not found for this order."
+msgstr "Bu sipariş için iyzico ödeme ID'si bulunamadı."
+
+#. translators: 1: refund amount, 2: iyzico payment ID
+#: includes/Common/Helpers/RefundProcessor.php:177
+msgid ""
+"iyzico refund result unknown for %1$s (payment ID %2$s): no valid response "
+"was received from iyzico. Confirm the refund in the iyzico merchant panel "
+"before retrying, or the amount may be refunded twice."
+msgstr ""
+"%1$s tutarındaki iyzico iadesinin sonucu bilinmiyor (ödeme ID %2$s): "
+"iyzico'dan geçerli bir yanıt alınamadı. Tekrar denemeden önce iadeyi iyzico "
+"üye işyeri panelinden doğrulayın, aksi halde tutar iki kez iade edilebilir."
+
+#: includes/Common/Helpers/RefundProcessor.php:185
+msgid ""
+"iyzico refund result unknown: no valid response was received from iyzico. "
+"Confirm the refund in the iyzico merchant panel before retrying."
+msgstr ""
+"iyzico iade sonucu bilinmiyor: iyzico'dan geçerli bir yanıt alınamadı. "
+"Tekrar denemeden önce iadeyi iyzico üye işyeri panelinden doğrulayın."
+
+#: includes/Common/Hooks/AdminHooks.php:59
+msgid "You do not have permission to regenerate the webhook URL."
+msgstr "Webhook URL'sini yeniden oluşturma yetkiniz yok."
+
+#: includes/Common/Hooks/AdminHooks.php:82
+msgid "You do not have permission to update the webhook URL."
+msgstr "Webhook URL'sini güncelleme yetkiniz yok."
+
+#: includes/Common/Hooks/AdminHooks.php:120
+msgid "The webhook URL has been saved in your iyzico account."
+msgstr "Webhook URL'si iyzico hesabınıza kaydedildi."
+
+#: includes/Common/Hooks/AdminHooks.php:131
+msgid ""
+"The webhook URL could not be sent to iyzico because the API key or secret "
+"key is missing. Save your API keys and try again."
+msgstr ""
+"API anahtarı veya gizli anahtar eksik olduğu için webhook URL'si iyzico'ya "
+"gönderilemedi. API anahtarlarınızı kaydedip tekrar deneyin."
+
+#. translators: %s: error returned by iyzico
+#: includes/Common/Hooks/AdminHooks.php:134
+msgid ""
+"The webhook URL could not be sent to iyzico (%s). Enter the webhook URL "
+"below in the iyzico merchant panel yourself."
+msgstr ""
+"Webhook URL'si iyzico'ya gönderilemedi (%s). Aşağıdaki webhook URL'sini "
+"iyzico üye işyeri paneline kendiniz girin."
+
+#: includes/Common/Hooks/AdminHooks.php:150
+msgid ""
+"The iyzico webhook URL has been regenerated and the old URL no longer works. "
+"Copy the new webhook URL below and update it in the iyzico merchant panel, "
+"otherwise iyzico notifications will not reach your store."
+msgstr ""
+"iyzico webhook URL'si yeniden oluşturuldu ve eski URL artık çalışmıyor. "
+"Aşağıdaki yeni webhook URL'sini kopyalayıp iyzico üye işyeri panelinde "
+"güncelleyin, aksi halde iyzico bildirimleri mağazanıza ulaşmaz."
+
+#: includes/Common/Hooks/AdminHooks.php:175
+msgid ""
+"Your iyzico webhook URL uses a short key from an older plugin version. "
+"Regenerate it in the iyzico settings and enter the new webhook URL in the "
+"iyzico merchant panel."
+msgstr ""
+"iyzico webhook URL'niz, eski bir eklenti sürümünden kalan kısa bir anahtar "
+"kullanıyor. Anahtarı iyzico ayarlarından yeniden oluşturun ve yeni webhook "
+"URL'sini iyzico üye işyeri paneline girin."
+
+#: includes/Common/Hooks/PublicHooks.php:234
+msgid ""
+"iyzico Checkout iframe fully loaded in customer browser (iyziInit detected)."
+msgstr ""
+"iyzico Checkout iframe’i müşterinin tarayıcısında tamamen yüklendi (iyziInit "
+"algılandı)."
+
+#: includes/Core/Plugin.php:383
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/Core/Plugin.php:388
+msgid "Docs"
+msgstr "Dokümanlar"
+
+#: includes/Core/Plugin.php:393
+msgid "Support"
+msgstr "Destek"
+
+#: includes/Pwi/PwiSettings.php:19
+msgid "Enable Pay with iyzico"
+msgstr "iyzico ile öde aktifleştir"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: woocommerce-gateway-iyzico.php:67
+msgid ""
+"iyzico WooCommerce requires PHP %1$s or newer and is inactive on this site "
+"(PHP %2$s). Payments are not being processed."
+msgstr ""
+"iyzico WooCommerce, PHP %1$s veya daha yeni bir sürüm gerektirir ve bu "
+"sitede devre dışıdır (PHP %2$s). Ödemeler işlenmiyor."
+
+#~ msgid "Left"
+#~ msgstr "Alt Sol"
+
+#~ msgid "Right"
+#~ msgstr "Alt Sağ"
+
+#~ msgid ""
+#~ "Warning: the current webhook URL stops working immediately. Update the "
+#~ "webhook URL in your iyzico merchant panel right after regenerating."
+#~ msgstr ""
+#~ "Uyarı: Mevcut webhook URL'si hemen çalışmaz hale gelir. Yeniden "
+#~ "oluşturduktan hemen sonra iyzico üye işyeri panelinizdeki webhook "
+#~ "URL'sini güncelleyin."
